@@ -3,12 +3,13 @@
 // Network-first strategy
 // ==============================================
 
-const CACHE_VERSION = '2.5';
+const CACHE_VERSION = '2.6';
 const CACHE_NAME = `site-v${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
     './',
     './index.html',
+    './contact.html',
     './src/css/styles-base.css',
     './src/css/styles-desktop.css',
     './src/css/styles-mobile.css',
@@ -56,12 +57,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     const request = event.request;
     if (request.method !== 'GET') return;
-    if (!request.url.startsWith('http')) return;
+    // Leave third-party requests (Web3Forms, hCaptcha) to the browser.
+    if (new URL(request.url).origin !== self.location.origin) return;
 
     event.respondWith(
         fetch(request)
             .then(response => {
-                if (response.ok) {
+                // Only full 200 responses: cache.put() rejects partial (206) ones.
+                if (response.status === 200) {
                     const clone = response.clone();
                     caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
                 }
@@ -70,10 +73,12 @@ self.addEventListener('fetch', (event) => {
             .catch(() => {
                 return caches.match(request).then(cached => {
                     if (cached) return cached;
-                    const accept = request.headers.get('Accept') || '';
-                    if (accept.includes('text/html')) {
-                        return caches.match('./offline.html');
+                    if (request.mode === 'navigate') {
+                        return caches.match('./offline.html')
+                            .then(offline => offline || Response.error());
                     }
+                    // respondWith() needs a Response; undefined throws.
+                    return Response.error();
                 });
             })
     );
