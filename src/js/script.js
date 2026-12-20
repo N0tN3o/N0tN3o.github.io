@@ -13,24 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearTabs = document.querySelectorAll('.year-tab');
     const yearContents = document.querySelectorAll('.year-content');
 
-    // ==============================================
-    // SMOOTH SCROLLING
-    // ==============================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', (e) => {
-            const href = anchor.getAttribute('href');
-            if (!href || href === '#') { e.preventDefault(); return; }
-            try {
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            } catch (error) {
-                console.warn('Invalid anchor href:', href);
-            }
-        });
-    });
+    // In-page links use native anchors: CSS scroll-behavior gives smooth
+    // scrolling (off for reduced motion), and the browser moves focus and
+    // updates the URL hash.
 
     // ==============================================
     // SCROLL PROGRESS BAR
@@ -84,17 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==============================================
     // SECTION FADE-IN ON SCROLL
     // ==============================================
-    const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1 });
+    const revealSections = document.querySelectorAll('.section');
 
-    document.querySelectorAll('.section').forEach(section => {
-        fadeObserver.observe(section);
-    });
+    if ('IntersectionObserver' in window) {
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealSections.forEach(section => fadeObserver.observe(section));
+    } else {
+        revealSections.forEach(section => section.classList.add('visible'));
+    }
 
     // ==============================================
     // ACTIVE NAV LINK HIGHLIGHTING
