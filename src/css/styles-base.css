@@ -1105,22 +1105,8 @@ nav {
     transition: all 0.2s ease;
 }
 
-.challenge-card.featured {
-    border-color: var(--primary);
-    border-width: 2px;
-}
-
-.challenge-badge {
-    position: absolute;
-    top: -10px;
-    right: 1rem;
-    background: var(--button-bg, var(--primary));
-    color: var(--primary-text);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    text-transform: uppercase;
+.challenge-card.wide {
+    grid-column: 1 / -1;
 }
 
 .challenge-card h3 {
@@ -1139,6 +1125,49 @@ nav {
     color: var(--text-muted);
     margin-bottom: 1rem;
     line-height: 1.6;
+}
+
+.challenge-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.challenge-stage h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.challenge-stage p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.challenge-facts {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.challenge-facts dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.challenge-facts dd {
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+}
+
+.challenge-facts dd:last-child {
+    margin-bottom: 0;
 }
 
 .challenge-tech {

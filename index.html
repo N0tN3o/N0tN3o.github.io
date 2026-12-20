@@ -163,67 +163,85 @@
                 <p class="section-subtitle">Industry-client projects delivered through Breda University of Applied Sciences</p>
                 
                 <div class="featured-projects-grid">
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
+                    <article class="challenge-card wide">
+                        <h3>NPEC Root Phenotyping: from Robot to Platform</h3>
+                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre (NPEC)</p>
+                        <p class="challenge-description">
+                            Automated root phenotyping for NPEC's Hades robotic system, built in two university projects: first the vision model and the robot control, then a deployable platform around the model.
+                        </p>
+                        <div class="challenge-stages">
+                            <div class="challenge-stage">
+                                <h4>Part 1 · Individual project</h4>
+                                <dl class="challenge-facts">
+                                    <dt>My role</dt>
+                                    <dd>I built all of it: a Deep ResUNet that segments Arabidopsis roots, root-length measurement and root-tip detection, and PID and reinforcement-learning controllers that move the Opentrons OT-2 robot to each root tip for inoculation.</dd>
+                                </dl>
+                            </div>
+                            <div class="challenge-stage">
+                                <h4>Part 2 · Team of 5</h4>
+                                <p>We turned the model into a deployable product: an authenticated web app and a FastAPI backend that run on Docker Compose, on-premise with Portainer, or on Azure ML.</p>
+                                <dl class="challenge-facts">
+                                    <dt>My role</dt>
+                                    <dd>I owned the PostgreSQL database: the schema, the setup and the Alembic migrations. I also wrote the functions that upload incoming data to Azure and create and read datasets from it, helped build and upload the training datasets, and helped Dockerise the on-premise deployment.</dd>
+                                    <dt>Result</dt>
+                                    <dd>A production-style deployment. NPEC staff tried it at the final university demo.</dd>
+                                </dl>
+                            </div>
+                        </div>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>ResUNet</li>
+                            <li>PID / RL</li>
+                            <li>Opentrons OT-2</li>
+                            <li>PostgreSQL</li>
+                            <li>Alembic</li>
+                            <li>Azure ML</li>
+                            <li>Docker</li>
+                        </ul>
+                    </article>
+
+                    <article class="challenge-card">
                         <h3>Tobroco Engineering Assistant</h3>
                         <p class="challenge-client">Tobroco-Giant</p>
                         <p class="challenge-description">
-                            AI-powered documentation system with semantic search, RAG pipeline, and assisted authoring for engineering manuals.
+                            A RAG assistant for engineering manuals: semantic search across the documentation, answers grounded in the source text, and assisted authoring of new manual content.
                         </p>
+                        <dl class="challenge-facts">
+                            <dt>My role</dt>
+                            <dd>I built the whole system: document ingestion, embeddings and the ChromaDB vector store, retrieval and context injection, the database, the FastAPI backend, a file watcher that indexes new documents as they arrive, and the frontend.</dd>
+                            <dt>Result</dt>
+                            <dd>Demoed to Tobroco-Giant, who asked to continue the development.</dd>
+                        </dl>
                         <ul class="challenge-tech">
                             <li>Python</li>
                             <li>FastAPI</li>
                             <li>ChromaDB</li>
+                            <li>Embeddings</li>
                             <li>RAG</li>
                         </ul>
                     </article>
-                    
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
-                        <h3>NPEC Plant Phenotyping</h3>
-                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
-                        <p class="challenge-description">
-                            Automated high-throughput phenotyping using Deep ResUNet for Arabidopsis root segmentation in the Hades robotic system.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>Python</li>
-                            <li>Deep Learning</li>
-                            <li>Computer Vision</li>
-                            <li>Robotics</li>
-                        </ul>
-                    </article>
 
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
-                        <h3>Root Phenotyping ML Platform</h3>
-                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
-                        <p class="challenge-description">
-                            A full-stack, team-built MLOps platform that serves the NPEC root-detection model in production — an authenticated web app and FastAPI backend running the segmentation pipeline, deployable unchanged across local, on-premise (Portainer), and Azure ML environments. I built its foundations: the complete PostgreSQL data layer (SQLAlchemy + Alembic) and a model-lineage system with append-only inference auditing and full prediction-to-commit traceability.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>PostgreSQL</li>
-                            <li>SQLAlchemy</li>
-                            <li>Alembic</li>
-                            <li>FastAPI</li>
-                            <li>Azure ML</li>
-                            <li>MLflow</li>
-                            <li>Docker</li>
-                        </ul>
-                    </article>
-                    
                     <article class="challenge-card">
                         <h3>Latent Space: Through the Eyes of the Algorithm</h3>
                         <p class="challenge-client">studio KASBOEK</p>
                         <p class="challenge-description">
-                            Interactive art installation that transforms human gaze into AI-interpreted artwork. Eye movements tracked via MediaPipe, rendered as abstract strokes, classified with ResNet50, and interpreted through custom LLM prompts generating psychoanalytical readings, culminating in a thermal print keepsake.
+                            Interactive art installation that turns a visitor's gaze into AI-interpreted artwork. It tracks the eyes, draws their movement as abstract strokes, classifies the drawing with ResNet50, and has an LLM write a psychoanalytical reading, printed as a thermal-print keepsake.
                         </p>
+                        <dl class="challenge-facts">
+                            <dt>My role</dt>
+                            <dd>The project started with about twelve students; I was one of the three who finished it. I worked on every part: iris tracking with MediaPipe, drawing from the tracked gaze, processing the drawings, the networking between the Jetson Nano, the Raspberry Pi 4 print kiosk and the thermal printer, and the deployment on the Jetson Nano.</dd>
+                            <dt>Result</dt>
+                            <dd>studio KASBOEK exhibited the installation and took it on tour.</dd>
+                        </dl>
                         <ul class="challenge-tech">
                             <li>Python</li>
                             <li>MediaPipe</li>
                             <li>ResNet50</li>
                             <li>LLM</li>
-                            <li>Computer Vision</li>
+                            <li>Jetson Nano</li>
+                            <li>Raspberry Pi</li>
                         </ul>
+                        <a class="challenge-link" href="https://github.com/N0tN3o/latent-space" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
                     </article>
                 </div>
             </section>
