@@ -35,10 +35,10 @@
   <text x="100" y="280" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="800" fill="#f8fafc" letter-spacing="-1">Vince Németh</text>
 
   <!-- Title -->
-  <text x="100" y="330" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#3b82f6">AI Engineer &amp; Data Scientist</text>
+  <text x="100" y="330" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#3b82f6">ML / AI Engineer</text>
 
   <!-- Description -->
-  <text x="100" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Deep Learning · Computer Vision · NLP · RAG Systems · Full-Stack ML</text>
+  <text x="100" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">BSc Applied Data Science &amp; AI student · Deep Learning · Computer Vision · NLP · MLOps</text>
 
   <!-- Domain -->
   <text x="100" y="510" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="500" fill="#64748b">vincenemeth.dev</text>
