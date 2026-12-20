@@ -568,7 +568,7 @@
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">NPEC Autonomous Plant Phenotyping</span></summary>
-                                    <p class="project-description">Autonomous pipeline for the Hades robotic system; Deep ResUNet root segmentation, PID and RL controllers for the Opentrons OT-2, integrated into a complete system that detects root tips and performs precise inoculation.</p>
+                                    <p class="project-description">Individual project for NPEC's Hades robotic system: Deep ResUNet root segmentation, root-length measurement, root-tip detection, and PID and reinforcement-learning control of the Opentrons OT-2. See <a href="#projects">Featured Projects</a>.</p>
                                 </details>
                             </footer>
                         </article>
@@ -607,7 +607,7 @@
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Root Phenotyping ML Platform</span></summary>
-                                    <p class="project-description">A full-stack MLOps platform, built as a team, that takes the NPEC root-detection model from research notebook to live service. Users interact through an authenticated web frontend that submits plant images, returns root-detection predictions, and captures feedback; a FastAPI backend runs the segmentation pipeline and persists every result. The same codebase deploys three ways — local Docker Compose, on-premise Portainer, and Azure ML in the cloud — with deployment identity switched by a single environment variable. My contribution was the two foundational layers underneath: the entire PostgreSQL data layer (a nine-table SQLAlchemy schema, Alembic migrations, and a Dockerised migration runner kept consistent across all environments) and a model-lineage system that registers every model against its git commit, logs each prediction to an append-only audit trail, and can trace any prediction back to the exact model, dataset, and commit that produced it.</p>
+                                    <p class="project-description">Team project (5 people) that turned the NPEC root model into a deployable platform for Docker Compose, Portainer and Azure ML. I owned the PostgreSQL database. See <a href="#projects">Featured Projects</a>.</p>
                                 </details>
                             </footer>
                         </article>
