@@ -63,10 +63,10 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#academic">Academic</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#industry">Industry</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#academic">Academic</a></li>
                 <li><a href="./contact.html">Contact</a></li>
                 <li>
                     <a href="docs/VinceNemeth_CV.pdf" class="nav-cv-link" download>
@@ -135,6 +135,179 @@
                         </div>
                         <h3>Interests</h3>
                         <p>Homelabs (TrueNAS/Docker) · Game Dev (Godot) · Open Source Tools</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Featured Projects Section (own top-level section) -->
+    <section id="projects" class="section">
+        <div class="container">
+            <section class="content-section">
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-subtitle">Industry-client projects delivered through Breda University of Applied Sciences</p>
+                
+                <div class="featured-projects-grid">
+                    <article class="challenge-card featured">
+                        <span class="challenge-badge">Featured</span>
+                        <h3>Tobroco Engineering Assistant</h3>
+                        <p class="challenge-client">Tobroco-Giant</p>
+                        <p class="challenge-description">
+                            AI-powered documentation system with semantic search, RAG pipeline, and assisted authoring for engineering manuals.
+                        </p>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>FastAPI</li>
+                            <li>ChromaDB</li>
+                            <li>RAG</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="challenge-card featured">
+                        <span class="challenge-badge">Featured</span>
+                        <h3>NPEC Plant Phenotyping</h3>
+                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
+                        <p class="challenge-description">
+                            Automated high-throughput phenotyping using Deep ResUNet for Arabidopsis root segmentation in the Hades robotic system.
+                        </p>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>Deep Learning</li>
+                            <li>Computer Vision</li>
+                            <li>Robotics</li>
+                        </ul>
+                    </article>
+
+                    <article class="challenge-card featured">
+                        <span class="challenge-badge">Featured</span>
+                        <h3>Root Phenotyping ML Platform</h3>
+                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
+                        <p class="challenge-description">
+                            A full-stack, team-built MLOps platform that serves the NPEC root-detection model in production — an authenticated web app and FastAPI backend running the segmentation pipeline, deployable unchanged across local, on-premise (Portainer), and Azure ML environments. I built its foundations: the complete PostgreSQL data layer (SQLAlchemy + Alembic) and a model-lineage system with append-only inference auditing and full prediction-to-commit traceability.
+                        </p>
+                        <ul class="challenge-tech">
+                            <li>PostgreSQL</li>
+                            <li>SQLAlchemy</li>
+                            <li>Alembic</li>
+                            <li>FastAPI</li>
+                            <li>Azure ML</li>
+                            <li>MLflow</li>
+                            <li>Docker</li>
+                        </ul>
+                    </article>
+                    
+                    <article class="challenge-card">
+                        <h3>Latent Space: Through the Eyes of the Algorithm</h3>
+                        <p class="challenge-client">studio KASBOEK</p>
+                        <p class="challenge-description">
+                            Interactive art installation that transforms human gaze into AI-interpreted artwork. Eye movements tracked via MediaPipe, rendered as abstract strokes, classified with ResNet50, and interpreted through custom LLM prompts generating psychoanalytical readings, culminating in a thermal print keepsake.
+                        </p>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>MediaPipe</li>
+                            <li>ResNet50</li>
+                            <li>LLM</li>
+                            <li>Computer Vision</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <!-- Industry & Experience Section -->
+    <section id="industry" class="section">
+        <div class="container">
+            <section class="content-section">
+                <h2 class="section-title">Industry Experience</h2>
+                
+                <div class="experience-timeline">
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <time class="timeline-date" datetime="2026-09-01">Sep 2026 — Present</time>
+                            <h3 class="timeline-title">Data &amp; AI Engineer Intern</h3>
+                            <p class="timeline-org">Valeo eAutomotive Hungary Kft.</p>
+                            <p class="timeline-description">
+                                Data and AI engineering on production data. I develop the ML models, the statistics and the data analysis end to end, with guidance from senior engineers. Project details are under NDA.
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <time class="timeline-date" datetime="2023">2023 — Sep 2026</time>
+                            <h3 class="timeline-title">Freelance Software Engineer</h3>
+                            <p class="timeline-org">Independent</p>
+                            <p class="timeline-description">
+                                Development of professional-grade tools and open-source software.
+                            </p>
+                            <ul class="timeline-projects">
+                                <li class="mini-project">
+                                    <strong>CineSlice</strong> — Desktop video frame extractor with multi-threaded FFmpeg pipeline (Python, PySide6)
+                                </li>
+                                <li class="mini-project">
+                                    <strong>Infrastructure Monitor</strong> — Self-hosted alerting system with Docker, Traefik, and SEO validation
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <time class="timeline-date" datetime="2025-07">Jul 2025 — Aug 2025</time>
+                            <h3 class="timeline-title">Junior Software Developer</h3>
+                            <p class="timeline-org">Valeo</p>
+                            <p class="timeline-description">
+                                Developed custom applications for engineering teams to improve testing and data analysis. Built tools to analyse large volumes of test data (1M+ records across 100+ product SKUs) with automated anomaly detection, trend analysis, visualisation, reporting, and documentation. Created a Cpk analysis app, used by 2 engineering teams, for process capability evaluation, replacing manual spreadsheet workflows for production-line evaluation. Also contributed to project feasibility assessment and digitisation strategy.
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <article class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <time class="timeline-date" datetime="2024-07">Jul 2024 — Aug 2024</time>
+                            <h3 class="timeline-title">Supplier Quality Assurance Assistant</h3>
+                            <p class="timeline-org">Valeo</p>
+                            <p class="timeline-description">
+                                Supported 3 supplier audits and process data analysis. Gained insight into quality control logic used in industrial automation.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            
+            <!-- Personal Projects -->
+            <section class="content-section">
+                <h2 class="section-title">Personal Projects</h2>
+                <div class="personal-projects-grid">
+                    <article class="personal-project">
+                        <span class="project-icon">
+                            <svg class="icon"><use href="./images/icons.svg#icon-gamepad"/></svg>
+                        </span>
+                        <h3>2D Strategy Game</h3>
+                        <p>Godot Engine (GDScript)</p>
+                        <p class="project-detail">Turn-based strategy with procedural map generation and AI opponents.</p>
+                    </article>
+                    <article class="personal-project">
+                        <span class="project-icon">
+                            <svg class="icon"><use href="./images/icons.svg#icon-chart-bar"/></svg>
+                        </span>
+                        <h3>Data Science Library</h3>
+                        <p>Pandas-clone in pure Python</p>
+                        <p class="project-detail">From-scratch DataFrame implementation for understanding internals.</p>
+                    </article>
+                    <article class="personal-project">
+                        <span class="project-icon">
+                            <svg class="icon"><use href="./images/icons.svg#icon-hard-drive"/></svg>
+                        </span>
+                        <h3>TrueNAS Server</h3>
+                        <p>Storage infrastructure</p>
+                        <p class="project-detail">ZFS-backed NAS with Docker services and automated backups.</p>
                     </article>
                 </div>
             </section>
@@ -408,179 +581,6 @@
                         </article>
                     </div>
                 </section>
-            </section>
-        </div>
-    </section>
-
-    <!-- Featured Projects Section (own top-level section) -->
-    <section id="projects" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Industry-client projects delivered through Breda University of Applied Sciences</p>
-                
-                <div class="featured-projects-grid">
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
-                        <h3>Tobroco Engineering Assistant</h3>
-                        <p class="challenge-client">Tobroco-Giant</p>
-                        <p class="challenge-description">
-                            AI-powered documentation system with semantic search, RAG pipeline, and assisted authoring for engineering manuals.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>Python</li>
-                            <li>FastAPI</li>
-                            <li>ChromaDB</li>
-                            <li>RAG</li>
-                        </ul>
-                    </article>
-                    
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
-                        <h3>NPEC Plant Phenotyping</h3>
-                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
-                        <p class="challenge-description">
-                            Automated high-throughput phenotyping using Deep ResUNet for Arabidopsis root segmentation in the Hades robotic system.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>Python</li>
-                            <li>Deep Learning</li>
-                            <li>Computer Vision</li>
-                            <li>Robotics</li>
-                        </ul>
-                    </article>
-
-                    <article class="challenge-card featured">
-                        <span class="challenge-badge">Featured</span>
-                        <h3>Root Phenotyping ML Platform</h3>
-                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre</p>
-                        <p class="challenge-description">
-                            A full-stack, team-built MLOps platform that serves the NPEC root-detection model in production — an authenticated web app and FastAPI backend running the segmentation pipeline, deployable unchanged across local, on-premise (Portainer), and Azure ML environments. I built its foundations: the complete PostgreSQL data layer (SQLAlchemy + Alembic) and a model-lineage system with append-only inference auditing and full prediction-to-commit traceability.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>PostgreSQL</li>
-                            <li>SQLAlchemy</li>
-                            <li>Alembic</li>
-                            <li>FastAPI</li>
-                            <li>Azure ML</li>
-                            <li>MLflow</li>
-                            <li>Docker</li>
-                        </ul>
-                    </article>
-                    
-                    <article class="challenge-card">
-                        <h3>Latent Space: Through the Eyes of the Algorithm</h3>
-                        <p class="challenge-client">studio KASBOEK</p>
-                        <p class="challenge-description">
-                            Interactive art installation that transforms human gaze into AI-interpreted artwork. Eye movements tracked via MediaPipe, rendered as abstract strokes, classified with ResNet50, and interpreted through custom LLM prompts generating psychoanalytical readings, culminating in a thermal print keepsake.
-                        </p>
-                        <ul class="challenge-tech">
-                            <li>Python</li>
-                            <li>MediaPipe</li>
-                            <li>ResNet50</li>
-                            <li>LLM</li>
-                            <li>Computer Vision</li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
-        </div>
-    </section>
-
-    <!-- Industry & Experience Section -->
-    <section id="industry" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Industry Experience</h2>
-                
-                <div class="experience-timeline">
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2026-09-01">Sep 2026 — Present</time>
-                            <h3 class="timeline-title">Data &amp; AI Engineer Intern</h3>
-                            <p class="timeline-org">Valeo eAutomotive Hungary Kft.</p>
-                            <p class="timeline-description">
-                                Data and AI engineering on production data. I develop the ML models, the statistics and the data analysis end to end, with guidance from senior engineers. Project details are under NDA.
-                            </p>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2023">2023 — Sep 2026</time>
-                            <h3 class="timeline-title">Freelance Software Engineer</h3>
-                            <p class="timeline-org">Independent</p>
-                            <p class="timeline-description">
-                                Development of professional-grade tools and open-source software.
-                            </p>
-                            <ul class="timeline-projects">
-                                <li class="mini-project">
-                                    <strong>CineSlice</strong> — Desktop video frame extractor with multi-threaded FFmpeg pipeline (Python, PySide6)
-                                </li>
-                                <li class="mini-project">
-                                    <strong>Infrastructure Monitor</strong> — Self-hosted alerting system with Docker, Traefik, and SEO validation
-                                </li>
-                            </ul>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2025-07">Jul 2025 — Aug 2025</time>
-                            <h3 class="timeline-title">Junior Software Developer</h3>
-                            <p class="timeline-org">Valeo</p>
-                            <p class="timeline-description">
-                                Developed custom applications for engineering teams to improve testing and data analysis. Built tools to analyse large volumes of test data (1M+ records across 100+ product SKUs) with automated anomaly detection, trend analysis, visualisation, reporting, and documentation. Created a Cpk analysis app, used by 2 engineering teams, for process capability evaluation, replacing manual spreadsheet workflows for production-line evaluation. Also contributed to project feasibility assessment and digitisation strategy.
-                            </p>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2024-07">Jul 2024 — Aug 2024</time>
-                            <h3 class="timeline-title">Supplier Quality Assurance Assistant</h3>
-                            <p class="timeline-org">Valeo</p>
-                            <p class="timeline-description">
-                                Supported 3 supplier audits and process data analysis. Gained insight into quality control logic used in industrial automation.
-                            </p>
-                        </div>
-                    </article>
-                </div>
-            </section>
-            
-            <!-- Personal Projects -->
-            <section class="content-section">
-                <h2 class="section-title">Personal Projects</h2>
-                <div class="personal-projects-grid">
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-gamepad"/></svg>
-                        </span>
-                        <h3>2D Strategy Game</h3>
-                        <p>Godot Engine (GDScript)</p>
-                        <p class="project-detail">Turn-based strategy with procedural map generation and AI opponents.</p>
-                    </article>
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-chart-bar"/></svg>
-                        </span>
-                        <h3>Data Science Library</h3>
-                        <p>Pandas-clone in pure Python</p>
-                        <p class="project-detail">From-scratch DataFrame implementation for understanding internals.</p>
-                    </article>
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-hard-drive"/></svg>
-                        </span>
-                        <h3>TrueNAS Server</h3>
-                        <p>Storage infrastructure</p>
-                        <p class="project-detail">ZFS-backed NAS with Docker services and automated backups.</p>
-                    </article>
-                </div>
             </section>
         </div>
     </section>
