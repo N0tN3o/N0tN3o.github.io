@@ -20,6 +20,31 @@ const THEMES = [
     { id: 'high-contrast-light', name: 'High Contrast Light', color: '#ffffff' },
 ];
 
+const DEFAULT_THEME = 'slate-dark';
+const THEME_STORAGE_KEY = 'portfolio-theme';
+
+/**
+ * Read the saved theme. localStorage can throw when storage is blocked,
+ * and an unknown value falls back to the default theme.
+ */
+function getSavedTheme() {
+    try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (THEMES.some(t => t.id === saved)) return saved;
+    } catch (err) {
+        // Storage unavailable: use the default theme.
+    }
+    return DEFAULT_THEME;
+}
+
+function saveTheme(themeId) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, themeId);
+    } catch (err) {
+        // Storage unavailable: the theme applies to this page view only.
+    }
+}
+
 /**
  * Update the browser chrome colour to match the current theme.
  */
@@ -38,7 +63,7 @@ function initThemePanel() {
     panel.className = 'theme-panel';
     panel.id = 'themePanel';
 
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'slate-dark';
+    const savedTheme = getSavedTheme();
 
     const toggle = document.createElement('button');
     toggle.className = 'theme-panel-toggle';
@@ -63,7 +88,7 @@ function initThemePanel() {
 
         btn.addEventListener('click', () => {
             document.documentElement.setAttribute('data-theme', theme.id);
-            localStorage.setItem('portfolio-theme', theme.id);
+            saveTheme(theme.id);
             updateThemeColor(theme.id);
             grid.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -95,7 +120,9 @@ function initThemePanel() {
 
 // Apply saved theme immediately to prevent flash of unstyled content
 (function() {
-    const saved = localStorage.getItem('portfolio-theme') || 'slate-dark';
+    // Marks JS as available, so CSS can hide sections for the scroll reveal
+    document.documentElement.classList.add('js');
+    const saved = getSavedTheme();
     document.documentElement.setAttribute('data-theme', saved);
     updateThemeColor(saved);
 })();
