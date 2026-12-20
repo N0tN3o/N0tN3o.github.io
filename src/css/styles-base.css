@@ -1454,8 +1454,13 @@ nav {
     margin-bottom: 1rem;
 }
 
+/* Off-screen rather than display:none, which some bots detect */
 .honeypot {
-    display: none;
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 .form-note {
@@ -1667,20 +1672,6 @@ nav {
 .thankyou-btn-secondary:hover {
     border-color: var(--primary);
     color: var(--primary);
-}
-
-.thankyou-redirect-note {
-    margin-top: 1.5rem;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    opacity: 0;
-    animation: fadeUp 0.4s 0.75s ease forwards;
-}
-
-.countdown-num {
-    color: var(--primary);
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
 }
 
 .thankyou-footer {
