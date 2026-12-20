@@ -182,7 +182,7 @@
                                 <p>We turned the model into a deployable product: an authenticated web app and a FastAPI backend that run on Docker Compose, on-premise with Portainer, or on Azure ML.</p>
                                 <dl class="challenge-facts">
                                     <dt>My role</dt>
-                                    <dd>I owned the PostgreSQL database: the schema, the setup and the Alembic migrations. I also wrote the functions that upload incoming data to Azure and create and read datasets from it, helped build and upload the training datasets, and helped Dockerise the on-premise deployment.</dd>
+                                    <dd>I owned the PostgreSQL database (schema, setup, Alembic migrations) and built the lineage tracker. It logs models, datasets, new versions, predictions and errors, so you can trace any result or failure back to its root cause: the exact model, dataset and commit behind it. I also wrote the functions that upload incoming data to Azure and create and read datasets from it, helped build and upload the training datasets, and helped Dockerise the on-premise deployment.</dd>
                                     <dt>Result</dt>
                                     <dd>A production-style deployment. NPEC staff tried it at the final university demo.</dd>
                                 </dl>
@@ -607,7 +607,7 @@
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Root Phenotyping ML Platform</span></summary>
-                                    <p class="project-description">Team project (5 people) that turned the NPEC root model into a deployable platform for Docker Compose, Portainer and Azure ML. I owned the PostgreSQL database. See <a href="#projects">Featured Projects</a>.</p>
+                                    <p class="project-description">Team project (5 people) that turned the NPEC root model into a deployable platform for Docker Compose, Portainer and Azure ML. I owned the PostgreSQL database and built the lineage tracker. See <a href="#projects">Featured Projects</a>.</p>
                                 </details>
                             </footer>
                         </article>
