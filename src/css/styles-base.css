@@ -1117,6 +1117,12 @@ nav {
 .challenge-client {
     font-size: 0.85rem;
     color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.challenge-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
     margin-bottom: 0.75rem;
 }
 
