@@ -1,0 +1,11 @@
+# GitHub Pages builds the site with Jekyll. Keep the development files off the site.
+exclude:
+  - README.md
+  - LICENSE
+  - package.json
+  - package-lock.json
+  - eslint.config.js
+  - playwright.config.js
+  - node_modules
+  - scripts
+  - tests
