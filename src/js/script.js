@@ -55,8 +55,11 @@ function initYearTabs() {
 
 /**
  * Marks the section in view with aria-current="true" in the sidebar and the
- * mobile menu. The current section is the last one whose top has passed 30%
- * of the viewport height; at the bottom of the page, it is the last section.
+ * mobile menu. The current section is the last one whose top has passed the
+ * line at 30% of the viewport height. Exceptions, for short sections:
+ * - The section in the URL wins while its top is above the line, or while the
+ *   page is at its end and cannot scroll that section up to the line.
+ * - The first section wins at the top of the page, the last one at the end.
  */
 function initSectionMarker() {
     const links = Array.from(document.querySelectorAll('.side-nav a[href^="#"], .mobile-menu a[href^="#"]'));
@@ -70,13 +73,17 @@ function initSectionMarker() {
     function update() {
         queued = false;
         const line = window.innerHeight * 0.3;
-        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const top = (section) => section.getBoundingClientRect().top;
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        const linked = sections.find((section) => `#${section.id}` === window.location.hash);
         let active = sections[0];
-        if (atBottom) {
+        if (linked && top(linked) >= 0 && (top(linked) <= line || atEnd)) {
+            active = linked;
+        } else if (atEnd) {
             active = sections[sections.length - 1];
-        } else {
+        } else if (window.scrollY > 2) {
             sections.forEach((section) => {
-                if (section.getBoundingClientRect().top <= line) active = section;
+                if (top(section) <= line) active = section;
             });
         }
         if (active.id === current) return;
@@ -96,5 +103,6 @@ function initSectionMarker() {
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
     update();
 }
