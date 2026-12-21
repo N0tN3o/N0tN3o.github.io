@@ -271,21 +271,6 @@
         font-size: 1.05rem;
     }
 
-    /* Personal projects */
-    .personal-projects-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.75rem;
-    }
-    .personal-project {
-        padding: 1rem;
-    }
-    .project-icon {
-        font-size: 1.5rem;
-    }
-    .personal-project h3 {
-        font-size: 0.85rem;
-    }
-
     /* Connect */
     .connect-grid {
         grid-template-columns: 1fr;
@@ -351,9 +336,6 @@
         font-size: 0.8rem;
     }
 
-    .personal-projects-grid {
-        grid-template-columns: 1fr;
-    }
     .theme-grid {
         grid-template-columns: repeat(3, 1fr);
     }

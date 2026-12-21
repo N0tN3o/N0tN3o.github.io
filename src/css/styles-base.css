@@ -1275,47 +1275,10 @@ nav {
 
 .personal-projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
 }
 
-.personal-project {
-    background: var(--bg-body);
-    border: 1px solid var(--border);
-    padding: 1.25rem;
-    border-radius: 10px;
-    text-align: center;
-    transition: all 0.2s ease;
-}
-
-.project-icon {
-    font-size: 1.5rem;
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--primary);
-}
-
-.project-icon .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-}
-
-.personal-project h3 {
-    font-size: 0.95rem;
-    color: var(--text-main);
-    margin-bottom: 0.25rem;
-}
-.personal-project p {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.personal-project .project-detail {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 0.5rem;
-    line-height: 1.5;
-}
 
 /* ==============================================
    CONNECT SECTION (on main page)

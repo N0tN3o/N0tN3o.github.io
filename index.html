@@ -248,6 +248,73 @@
                     </article>
                 </div>
             </section>
+
+            <!-- Personal Projects -->
+            <section class="content-section">
+                <h2 class="section-title">Personal Projects</h2>
+                <p class="section-subtitle">Solo projects outside university and work</p>
+                <div class="personal-projects-grid">
+                    <article class="challenge-card">
+                        <h3>MNIST 3D: Watch a CNN Decide</h3>
+                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-description">
+                            A visitor draws a digit on a tablet, and a big screen shows a small CNN classify it in 3D, layer by layer, from the convolution filters to the final vote. It runs offline on one PC, pairs the tablet and the screen by QR code, and can record each run as a 1080p video.
+                        </p>
+                        <dl class="challenge-facts">
+                            <dt>Result</dt>
+                            <dd>Shown live at <span lang="hu">AI Éjszakája</span> in Veszprém, with the VeszprémVibe community.</dd>
+                        </dl>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>PyTorch</li>
+                            <li>CNN</li>
+                            <li>FastAPI</li>
+                            <li>Three.js</li>
+                        </ul>
+                        <a class="challenge-link" href="https://github.com/N0tN3o/mnist3d" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </article>
+
+                    <article class="challenge-card">
+                        <h3>n8n Workshop Spawner</h3>
+                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-description">
+                            Gives each of up to 15 workshop participants an isolated, ready-to-use n8n instance in the browser, served from a single laptop, with no installation and no sign-up. Built for a VeszprémVibe workshop.
+                        </p>
+                        <dl class="challenge-facts">
+                            <dt>How it works</dt>
+                            <dd>A gateway routes each participant to a pre-warmed container and adds a task-and-hint panel to the n8n editor. The containers run hardened, with all Linux capabilities dropped and shell nodes disabled. An admin console lets the organiser manage every instance, workflows are exported automatically, and k6 load tests check the design targets.</dd>
+                        </dl>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>Docker</li>
+                            <li>nginx</li>
+                            <li>SQLite</li>
+                            <li>n8n</li>
+                            <li>k6</li>
+                        </ul>
+                    </article>
+
+                    <article class="challenge-card">
+                        <h3>World Cup 2026 Tipster</h3>
+                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-description">
+                            Predicts World Cup 2026 scores for a family prediction pool, running on a Raspberry Pi 4.
+                        </p>
+                        <dl class="challenge-facts">
+                            <dt>How it works</dt>
+                            <dd>A Poisson model, fitted on historical international results with recent form weighted most, refits after every result and simulates the rest of the tournament 10,000 times. It then picks the tip with the highest expected points under the pool's scoring rules, which is often not the most likely score. It runs as four Docker containers: PostgreSQL, a FastAPI API, an nginx dashboard and the predictor.</dd>
+                        </dl>
+                        <ul class="challenge-tech">
+                            <li>Python</li>
+                            <li>Poisson Model</li>
+                            <li>Monte Carlo</li>
+                            <li>PostgreSQL</li>
+                            <li>FastAPI</li>
+                            <li>Raspberry Pi</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
         </div>
     </section>
 
@@ -304,37 +371,6 @@
                                 Supported 3 supplier audits and process data analysis. Gained insight into quality control logic used in industrial automation.
                             </p>
                         </div>
-                    </article>
-                </div>
-            </section>
-            
-            <!-- Personal Projects -->
-            <section class="content-section">
-                <h2 class="section-title">Personal Projects</h2>
-                <div class="personal-projects-grid">
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-gamepad"/></svg>
-                        </span>
-                        <h3>2D Strategy Game</h3>
-                        <p>Godot Engine (GDScript)</p>
-                        <p class="project-detail">Turn-based strategy with procedural map generation and AI opponents.</p>
-                    </article>
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-chart-bar"/></svg>
-                        </span>
-                        <h3>Data Science Library</h3>
-                        <p>Pandas-clone in pure Python</p>
-                        <p class="project-detail">From-scratch DataFrame implementation for understanding internals.</p>
-                    </article>
-                    <article class="personal-project">
-                        <span class="project-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-hard-drive"/></svg>
-                        </span>
-                        <h3>TrueNAS Server</h3>
-                        <p>Storage infrastructure</p>
-                        <p class="project-detail">ZFS-backed NAS with Docker services and automated backups.</p>
                     </article>
                 </div>
             </section>
