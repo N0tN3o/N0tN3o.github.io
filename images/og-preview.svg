@@ -1,54 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="50%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f172a"/>
-    </linearGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
-      <stop offset="20%" stop-color="#3b82f6"/>
-      <stop offset="80%" stop-color="#60a5fa"/>
-      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
-    </linearGradient>
-    <!-- Subtle grid pattern -->
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.5" stroke-opacity="0.3"/>
-    </pattern>
-  </defs>
-
-  <!-- Background -->
-  <rect width="1200" height="630" fill="url(#bgGrad)"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-
-  <!-- Subtle radial glow behind text -->
-  <circle cx="400" cy="290" r="300" fill="#3b82f6" opacity="0.04"/>
-
-  <!-- Accent line -->
-  <rect x="100" y="350" width="400" height="3" rx="1.5" fill="url(#accentLine)"/>
-
-  <!-- VN monogram badge -->
-  <rect x="100" y="160" width="56" height="56" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="128" y="197" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="26" font-weight="800" fill="#3b82f6" text-anchor="middle" letter-spacing="-1">VN</text>
-
-  <!-- Name -->
-  <text x="100" y="280" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="56" font-weight="800" fill="#f8fafc" letter-spacing="-1">Vince Németh</text>
-
-  <!-- Title -->
-  <text x="100" y="330" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#3b82f6">ML / AI Engineer</text>
-
-  <!-- Description -->
-  <text x="100" y="400" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">BSc Applied Data Science &amp; AI student · Deep Learning · Computer Vision · NLP · MLOps</text>
-
-  <!-- Domain -->
-  <text x="100" y="510" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="500" fill="#64748b">vincenemeth.dev</text>
-
-  <!-- Decorative dots (right side) -->
-  <g opacity="0.15">
-    <circle cx="900" cy="200" r="80" fill="none" stroke="#3b82f6" stroke-width="1"/>
-    <circle cx="900" cy="200" r="120" fill="none" stroke="#3b82f6" stroke-width="0.5"/>
-    <circle cx="1020" cy="350" r="60" fill="none" stroke="#60a5fa" stroke-width="1"/>
-    <circle cx="1020" cy="350" r="100" fill="none" stroke="#60a5fa" stroke-width="0.5"/>
-    <circle cx="950" cy="480" r="40" fill="none" stroke="#3b82f6" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif">
+  <rect width="1200" height="630" fill="#0e1014"/>
+  <rect x="96" y="132" width="84" height="6" rx="3" fill="#e3b56b"/>
+  <text x="92" y="250" font-size="100" font-weight="700" fill="#e8eaee" letter-spacing="-2">Vince Németh</text>
+  <text x="96" y="318" font-size="38" font-weight="600"><tspan fill="#e3b56b">ML / AI Engineer</tspan><tspan fill="#e8eaee"> · BSc Applied Data Science &amp; AI student</tspan></text>
+  <g font-size="32" fill="#9aa1ad">
+    <text x="96" y="398">I build machine learning systems end to end: the data</text>
+    <text x="96" y="442">pipelines, the models, and the infrastructure that runs them.</text>
   </g>
+  <text x="96" y="546" font-size="30" font-weight="600" fill="#e8eaee">vincenemeth.dev</text>
 </svg>

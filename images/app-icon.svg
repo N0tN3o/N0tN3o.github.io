@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Full square: the device cuts the corners. The letters stay inside the maskable safe zone. -->
+  <rect width="32" height="32" fill="#0e1014"/>
+  <path fill="#e3b56b" transform="translate(1.6 1.6) scale(0.9)" d="M4.3 10h3.6l2.5 7.6 2.5-7.6h3.6l-4.3 12H8.6zM17.7 10h3.2l3.6 6.6V10h3.2v12h-3.2l-3.6-6.6V22h-3.2z"/>
+</svg>

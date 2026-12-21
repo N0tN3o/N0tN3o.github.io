@@ -4,3 +4,6 @@ index2.html
 # Private CV build: contact details and the private PDF (scripts/build_cv.py)
 private/
 *.tmp.pdf
+
+# Python bytecode
+__pycache__/
