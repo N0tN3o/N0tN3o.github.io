@@ -1,0 +1,453 @@
+/*
+ * cv.js: build the CV from the content of index.html.
+ *
+ * The site is the single source of truth for the CV. This script fetches
+ * index.html, reads its content, and renders a print-ready CV into #cv.
+ *
+ * Hooks: top-level content in index.html carries a data-cv="..." attribute.
+ * Fields inside a card or a timeline item use the selectors in FIELDS. If a
+ * restyle renames one of these classes, update FIELDS. The build stops with
+ * an error when a required field is empty, so a broken hook cannot ship.
+ *
+ * Private copy: cv.html?private=1 adds the contact details from
+ * private/cv-contact.json. Git ignores the private/ folder, so the file never
+ * deploys and the public site always renders the public CV.
+ *
+ * Status: <html data-cv-status="loading | ready | error">.
+ * scripts/build_cv.py prints the page only when the status is "ready".
+ */
+(() => {
+    'use strict';
+
+    const SOURCE_URL = './index.html';
+    const PRIVATE_CONTACT_URL = './private/cv-contact.json';
+
+    // Card facts (<dt> labels) that the CV leaves out to stay within two pages.
+    // The card description and result still say what the project is and did.
+    const SKIPPED_FACTS = ['How it works', 'Next'];
+
+    const FIELDS = {
+        canonical: 'link[rel="canonical"]',
+        contactPage: 'a[href$="contact.html"]',
+        job: {
+            date: 'time',
+            title: 'h3',
+            org: '.timeline-org',
+            description: '.timeline-description'
+        },
+        project: {
+            title: 'h3',
+            client: '.challenge-client',
+            meta: '.challenge-meta',
+            description: '.challenge-description',
+            stage: '.challenge-stage',
+            stageTitle: 'h4',
+            facts: 'dl.challenge-facts',
+            tech: '.challenge-tech li',
+            link: 'a.challenge-link'
+        },
+        groupSubtitle: '.section-subtitle',
+        skillCategory: '.skill-category',
+        skillName: 'h3',
+        skillItem: 'li',
+        firstYearBadge: '#academic .year-badge',
+        modules: '#academic [data-year="1"] .block-card h4, #academic [data-year="2"] .block-card h4'
+    };
+
+    // Content that is only for the site: screen-reader hints and icons.
+    const SITE_ONLY = '.visually-hidden, [aria-hidden="true"], svg, script, style';
+
+    const root = document.getElementById('cv');
+
+    function setStatus(status) {
+        document.documentElement.dataset.cvStatus = status;
+    }
+
+    // ==============================================
+    // READING THE SITE
+    // ==============================================
+
+    function textOf(node) {
+        if (!node) return '';
+        const clone = node.cloneNode(true);
+        clone.querySelectorAll(SITE_ONLY).forEach((n) => n.remove());
+        return clone.textContent.replace(/\s+/g, ' ').trim();
+    }
+
+    function required(value, what) {
+        const empty = value == null || value === '' || (Array.isArray(value) && value.length === 0);
+        if (empty) throw new Error(`index.html has no ${what}.`);
+        return value;
+    }
+
+    function absoluteUrl(href, base) {
+        if (!href) return null;
+        try {
+            const url = new URL(href, base);
+            return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function displayUrl(href) {
+        const url = new URL(href);
+        return (url.host.replace(/^www\./, '') + url.pathname)
+            .replace(/\.html$/, '')
+            .replace(/\/$/, '');
+    }
+
+    // Copy inline text with its links and emphasis, but no site-only markup.
+    function richText(node, base) {
+        const fragment = document.createDocumentFragment();
+        if (!node) return fragment;
+
+        const copy = (source, target) => {
+            source.childNodes.forEach((child) => {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    target.append(child.textContent.replace(/\s+/g, ' '));
+                    return;
+                }
+                if (child.nodeType !== Node.ELEMENT_NODE || child.matches(SITE_ONLY)) return;
+
+                const tag = child.tagName.toLowerCase();
+                let out = null;
+                if (tag === 'a') {
+                    const href = absoluteUrl(child.getAttribute('href'), base);
+                    if (href) {
+                        out = document.createElement('a');
+                        out.href = href;
+                    }
+                } else if (['strong', 'em', 'i', 'b'].includes(tag)) {
+                    out = document.createElement(tag);
+                } else if (tag === 'span' && child.hasAttribute('lang')) {
+                    out = document.createElement('span');
+                }
+                if (out && child.hasAttribute('lang')) out.lang = child.getAttribute('lang');
+
+                if (out) {
+                    copy(child, out);
+                    target.append(out);
+                } else {
+                    copy(child, target);
+                }
+            });
+        };
+        copy(node, fragment);
+
+        const first = fragment.firstChild;
+        const last = fragment.lastChild;
+        if (first && first.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.trimStart();
+        if (last && last.nodeType === Node.TEXT_NODE) last.textContent = last.textContent.trimEnd();
+        return fragment;
+    }
+
+    // "Two study-block projects · 2025–26" -> kind and date.
+    function splitMeta(meta) {
+        const parts = meta.split('·').map((p) => p.trim()).filter(Boolean);
+        const date = parts.length && /\d{4}/.test(parts[parts.length - 1]) ? parts.pop() : '';
+        return { kind: parts.join(' · '), date };
+    }
+
+    // Splits after ". " followed by a capital letter. Abbreviations such as
+    // "e.g. Python" would also split, so job descriptions avoid them.
+    function sentences(text) {
+        return text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
+    }
+
+    function readFacts(dl, base) {
+        if (!dl) return [];
+        const facts = [];
+        let label = '';
+        Array.from(dl.children).forEach((child) => {
+            const tag = child.tagName.toLowerCase();
+            if (tag === 'dt') label = textOf(child);
+            if (tag === 'dd' && !SKIPPED_FACTS.includes(label)) {
+                facts.push({ label, content: richText(child, base) });
+            }
+        });
+        return facts;
+    }
+
+    function readProject(card, base) {
+        const F = FIELDS.project;
+        const title = required(textOf(card.querySelector(F.title)), 'project title (h3) in a project card');
+        const description = card.querySelector(F.description);
+        required(textOf(description), `description for "${title}"`);
+        const meta = splitMeta(textOf(card.querySelector(F.meta)));
+        const link = card.querySelector(F.link);
+
+        return {
+            title,
+            client: textOf(card.querySelector(F.client)),
+            kind: meta.kind,
+            date: meta.date,
+            description: richText(description, base),
+            stages: Array.from(card.querySelectorAll(F.stage)).map((stage) => ({
+                title: textOf(stage.querySelector(F.stageTitle)),
+                intro: Array.from(stage.querySelectorAll(':scope > p')).map((p) => richText(p, base)),
+                facts: readFacts(stage.querySelector(F.facts), base)
+            })),
+            facts: readFacts(card.querySelector(`:scope > ${F.facts}`), base),
+            tech: Array.from(card.querySelectorAll(F.tech)).map(textOf),
+            link: link ? absoluteUrl(link.getAttribute('href'), base) : null
+        };
+    }
+
+    function readProjectGroup(grid, base, what) {
+        required(grid, `data-cv="${what}"`);
+        const subtitle = grid.parentElement && grid.parentElement.querySelector(FIELDS.groupSubtitle);
+        return {
+            title: required(textOf(subtitle), `subtitle for data-cv="${what}"`),
+            projects: required(
+                Array.from(grid.querySelectorAll(':scope > article')).map((card) => readProject(card, base)),
+                `project cards in data-cv="${what}"`
+            )
+        };
+    }
+
+    function extract(doc, lastModified) {
+        const hook = (name) => doc.querySelector(`[data-cv="${name}"]`);
+        const hookText = (name) => required(textOf(hook(name)), `text in data-cv="${name}"`);
+
+        const canonical = doc.querySelector(FIELDS.canonical);
+        const site = required(
+            absoluteUrl(canonical && canonical.getAttribute('href'), window.location.href),
+            'canonical URL (<link rel="canonical">)'
+        );
+        const contactLink = doc.querySelector(FIELDS.contactPage);
+        const contactPage = required(
+            absoluteUrl(contactLink && contactLink.getAttribute('href'), site),
+            'link to contact.html'
+        );
+        const links = Array.from(required(hook('links'), 'data-cv="links"').querySelectorAll('a[href]'))
+            .map((a) => absoluteUrl(a.getAttribute('href'), site))
+            .filter(Boolean);
+
+        const jobs = Array.from(required(hook('experience'), 'data-cv="experience"').querySelectorAll('article'))
+            .map((item, i) => {
+                const F = FIELDS.job;
+                const field = (selector, what) => required(textOf(item.querySelector(selector)), `${what} for job ${i + 1}`);
+                return {
+                    date: field(F.date, 'date').replace(/\s*[—–-]\s*/g, ' – '),
+                    title: field(F.title, 'title'),
+                    org: field(F.org, 'organisation'),
+                    points: sentences(field(F.description, 'description'))
+                };
+            });
+
+        const skills = Array.from(required(hook('skills'), 'data-cv="skills"').querySelectorAll(FIELDS.skillCategory))
+            .map((category) => ({
+                name: required(textOf(category.querySelector(FIELDS.skillName)), 'skill category name'),
+                items: required(Array.from(category.querySelectorAll(FIELDS.skillItem)).map(textOf), 'skills in a category')
+            }));
+
+        const research = required(hook('research'), 'data-cv="research"');
+        const researchCard = research.closest('article');
+        const startYear = (textOf(doc.querySelector(FIELDS.firstYearBadge)).match(/\d{4}/) || [])[0];
+
+        const updated = new Date(lastModified || Date.now());
+
+        return {
+            site,
+            contactPage,
+            links,
+            name: hookText('name'),
+            title: hookText('title'),
+            summary: hookText('summary'),
+            availability: hookText('availability'),
+            jobs: required(jobs, 'jobs in data-cv="experience"'),
+            projectGroups: [
+                readProjectGroup(hook('client-projects'), site, 'client-projects'),
+                readProjectGroup(hook('personal-projects'), site, 'personal-projects')
+            ],
+            skills: required(skills, 'skill categories in data-cv="skills"'),
+            education: {
+                degree: hookText('degree'),
+                school: hookText('school'),
+                graduation: hookText('graduation'),
+                start: required(startYear, 'start year (first .year-badge in #academic)'),
+                researchLabel: textOf(researchCard && researchCard.querySelector('h4')) || 'Graduation research',
+                research: richText(research, site),
+                modules: Array.from(doc.querySelectorAll(FIELDS.modules)).map(textOf).filter(Boolean)
+            },
+            languages: hookText('languages'),
+            interests: hookText('interests'),
+            updated: Number.isNaN(updated.getTime()) ? new Date() : updated
+        };
+    }
+
+    // ==============================================
+    // RENDERING THE CV
+    // ==============================================
+
+    function el(tag, className, ...children) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        node.append(...children.filter((c) => c != null && c !== ''));
+        return node;
+    }
+
+    function link(href, label) {
+        const a = el('a', null, label || displayUrl(href));
+        a.href = href;
+        return a;
+    }
+
+    function section(title, ...children) {
+        return el('section', 'cv-section', el('h2', null, title), ...children);
+    }
+
+    function entryHead(tag, title, date) {
+        return el('header', 'cv-entry-head', el(tag, 'cv-entry-title', title), date ? el('span', 'cv-entry-date', date) : null);
+    }
+
+    function point(label, content) {
+        return el('li', null, label ? el('span', 'cv-label', `${label}: `) : null, content);
+    }
+
+    function contactLine(items) {
+        return el('ul', 'cv-contact', ...items.map((item) => el('li', null, item)));
+    }
+
+    // Line 1: the site and the profiles. Line 2: the private details, or the
+    // contact form when the CV has no email address (the public CV).
+    function renderHeader(d, contact) {
+        const web = [link(d.site), ...d.links.map((href) => link(href))];
+        const reach = [];
+        if (contact && contact.location) reach.push(contact.location);
+        if (contact && contact.email) reach.push(link(`mailto:${contact.email}`, contact.email));
+        if (contact && contact.phone) reach.push(link(`tel:${contact.phone.replace(/[^\d+]/g, '')}`, contact.phone));
+        if (!(contact && contact.email)) reach.push(link(d.contactPage, `${displayUrl(d.contactPage)} (contact form)`));
+
+        return el('header', 'cv-header',
+            el('h1', 'cv-name', d.name),
+            el('div', 'cv-contact-block', contactLine(web), contactLine(reach)),
+            el('p', 'cv-title', d.title)
+        );
+    }
+
+    function renderJob(job) {
+        return el('article', 'cv-entry',
+            entryHead('h3', job.title, job.date),
+            el('p', 'cv-entry-sub', job.org),
+            el('ul', 'cv-points', ...job.points.map((p) => el('li', null, p)))
+        );
+    }
+
+    function renderProject(project) {
+        const sub = [project.client, project.kind].filter(Boolean).join(' · ');
+        const subLine = el('p', 'cv-entry-sub', sub);
+        if (project.link) subLine.append(sub ? ' · ' : '', link(project.link));
+
+        const stages = project.stages.map((stage) => el('div', 'cv-stage',
+            el('p', 'cv-stage-title', stage.title),
+            el('ul', 'cv-points',
+                ...stage.intro.map((p) => el('li', null, p)),
+                ...stage.facts.map((f) => point(f.label, f.content))
+            )
+        ));
+        const facts = project.facts.length
+            ? el('ul', 'cv-points', ...project.facts.map((f) => point(f.label, f.content)))
+            : null;
+
+        return el('article', 'cv-entry cv-project',
+            entryHead('h4', project.title, project.date),
+            subLine,
+            el('p', null, project.description),
+            ...stages,
+            facts,
+            project.tech.length ? el('p', 'cv-stack', project.tech.join(' · ')) : null
+        );
+    }
+
+    function renderRows(rows) {
+        return el('dl', 'cv-rows', ...rows.map(([term, detail]) => el('div', null, el('dt', null, term), el('dd', null, detail))));
+    }
+
+    function setPrintFooter(text) {
+        const style = document.createElement('style');
+        style.textContent = `@page { @bottom-left { content: ${JSON.stringify(text)}; } }`;
+        document.head.append(style);
+    }
+
+    function render(d, contact) {
+        const e = d.education;
+        const month = d.updated.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+
+        const education = el('article', 'cv-entry',
+            entryHead('h3', e.degree, `${e.start} – ${e.graduation} (expected)`),
+            el('p', 'cv-entry-sub', e.school),
+            el('ul', 'cv-points',
+                point(e.researchLabel, e.research),
+                e.modules.length ? point('Modules', e.modules.join(' · ')) : null
+            )
+        );
+
+        // On screen, the footer closes the sheet. In print, the same text goes
+        // into the page margin (see setPrintFooter), so it takes no content space.
+        const footerText = `Built from ${displayUrl(d.site)} · Updated ${month}`;
+        const footer = el('footer', 'cv-footer', 'Built from ', link(d.site), ` · Updated ${month}`);
+        setPrintFooter(footerText);
+
+        return el('div', null,
+            renderHeader(d, contact),
+            section('Profile', el('p', null, d.summary), el('p', null, d.availability)),
+            section('Experience', ...d.jobs.map(renderJob)),
+            section('Education', education),
+            section('Projects', ...d.projectGroups.map((group) => el('div', 'cv-group',
+                el('h3', 'cv-group-title', group.title),
+                ...group.projects.map(renderProject)
+            ))),
+            section('Skills & Languages', renderRows([
+                ...d.skills.map((s) => [s.name, s.items.join(', ')]),
+                ['Spoken languages', d.languages],
+                ['Interests', d.interests]
+            ])),
+            footer
+        );
+    }
+
+    // ==============================================
+    // BUILD
+    // ==============================================
+
+    async function loadPrivateContact() {
+        if (!new URLSearchParams(window.location.search).has('private')) return null;
+        const response = await fetch(PRIVATE_CONTACT_URL, { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error(`cv.html?private=1 needs private/cv-contact.json (HTTP ${response.status}).`);
+        }
+        const data = await response.json();
+        const pick = (key) => (typeof data[key] === 'string' ? data[key].trim() : '');
+        return { email: pick('email'), phone: pick('phone'), location: pick('location') };
+    }
+
+    async function build() {
+        setStatus('loading');
+        try {
+            const [response, contact] = await Promise.all([
+                fetch(SOURCE_URL, { cache: 'no-cache' }),
+                loadPrivateContact()
+            ]);
+            if (!response.ok) throw new Error(`index.html did not load (HTTP ${response.status}).`);
+
+            const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const data = extract(doc, response.headers.get('Last-Modified'));
+
+            document.title = `${data.name} — CV`;
+            root.replaceChildren(render(data, contact));
+            setStatus('ready');
+        } catch (error) {
+            const hint = window.location.protocol === 'file:'
+                ? ' Open this page through a web server, for example: python scripts/build_cv.py --serve'
+                : '';
+            root.replaceChildren(el('p', 'cv-error', `The CV could not be built: ${error.message}${hint}`));
+            document.documentElement.dataset.cvError = error.message;
+            setStatus('error');
+            console.error(error);
+        }
+    }
+
+    build();
+})();
