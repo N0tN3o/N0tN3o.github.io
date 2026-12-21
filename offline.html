@@ -1,46 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0e1014">
+    <meta name="robots" content="noindex">
+
     <title>Offline | Vince Németh</title>
-    <style>
-        :root {
-            --bg: #0e1014; --text: #e8eaee;
-            --muted: #9aa1ad; --accent: #e3b56b; --on-accent: #0e1014;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-            background: var(--bg); color: var(--text);
-            min-height: 100vh; display: flex;
-            align-items: center; justify-content: center; padding: 2rem;
-        }
-        .offline-container { text-align: center; max-width: 400px; }
-        .offline-icon { margin-bottom: 1.5rem; }
-        .offline-icon svg { width: 4rem; height: 4rem; fill: var(--muted); }
-        h1 { font-size: 1.75rem; margin-bottom: 0.75rem; font-weight: 700; }
-        p { color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
-        .retry-btn {
-            display: inline-block; padding: 0.75rem 2rem;
-            background: var(--accent); color: var(--on-accent);
-            border: none; border-radius: 10px;
-            font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer;
-        }
-        .retry-btn:hover { filter: brightness(1.08); }
-        .retry-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    </style>
+    <!-- sw.js serves this page at any URL of the site: use absolute paths, and only files that sw.js caches. -->
+    <link rel="stylesheet" href="/src/css/site.css">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+
+    <!-- Theme: apply before the first paint, so the page does not flash -->
+    <script src="/src/js/theme.js"></script>
 </head>
 <body>
-    <main class="offline-container">
-        <div class="offline-icon">
-            <svg viewBox="0 0 576 512" aria-hidden="true"><use href="./images/icons.svg#icon-tower-broadcast"/></svg>
+    <main class="center-page">
+        <div class="center-card">
+            <h1 class="page-title">You're offline</h1>
+            <p class="page-intro">Check your internet connection and try again.</p>
+
+            <div class="actions">
+                <!-- An empty href loads the page that the visitor asked for. -->
+                <a href="" class="btn btn-primary">Try again</a>
+            </div>
         </div>
-        <h1>You're Offline</h1>
-        <p>It looks like you've lost your internet connection. Please check your connection and try again.</p>
-        <button type="button" class="retry-btn" onclick="window.location.reload()">Retry</button>
-        <p style="margin-top:2rem;font-size:0.8rem;color:var(--muted)">&copy; <span id="footerYear"></span> Vince Németh</p>
     </main>
-    <script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
 </body>
 </html>

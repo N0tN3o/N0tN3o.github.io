@@ -2,22 +2,32 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <!-- Third parties: Web3Forms delivers the form, hCaptcha checks for spam.
+         hCaptcha asks for these hosts: https://docs.hcaptcha.com/#content-security-policy-settings -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Contact Vince Németh — ML / AI Engineer and BSc Applied Data Science & AI student. Send an inquiry or connect via LinkedIn and GitHub.">
     <meta name="theme-color" content="#0e1014">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vince Németh">
     <meta property="og:title" content="Contact | Vince Németh">
     <meta property="og:description" content="Get in touch about ML / AI engineering roles, freelance projects, or research collaboration.">
     <meta property="og:image" content="https://vincenemeth.dev/images/og-preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vince Németh, ML / AI Engineer. BSc Applied Data Science &amp; AI student.">
     <meta property="og:url" content="https://vincenemeth.dev/contact.html">
+    <meta name="twitter:card" content="summary_large_image">
 
     <title>Contact | Vince Németh</title>
     <link rel="canonical" href="https://vincenemeth.dev/contact.html">
     <link rel="stylesheet" href="./src/css/site.css">
-    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="./images/favicon.ico" sizes="32x32">
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
 
     <!-- Theme: apply before the first paint, so the page does not flash -->
     <script src="./src/js/theme.js"></script>

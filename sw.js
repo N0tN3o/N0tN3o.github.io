@@ -3,7 +3,7 @@
 // Network-first strategy
 // ==============================================
 
-const CACHE_VERSION = '3.0';
+const CACHE_VERSION = '4.0';
 const CACHE_NAME = `site-v${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
@@ -16,7 +16,7 @@ const PRECACHE_ASSETS = [
     './src/js/script.js',
     './src/js/contact.js',
     './src/js/thankyou.js',
-    './images/icons.svg',
+    './images/favicon.svg',
     './offline.html'
 ];
 
