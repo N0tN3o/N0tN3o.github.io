@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (subjectSelect && subjectHidden) {
         const labels = {
             general: 'General',
-            internship: 'Internship',
+            job: 'Job Opportunity',
             freelance: 'Freelance',
             collaboration: 'Collaboration'
         };

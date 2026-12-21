@@ -728,6 +728,45 @@ nav {
     color: var(--primary);
 }
 
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    list-style: none;
+}
+
+.hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.hero-links a:hover {
+    color: var(--text-main);
+}
+
+.hero-links .icon {
+    width: 1.1em;
+    height: 1.1em;
+}
+
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* ==============================================
    ABOUT
    ============================================== */
@@ -1066,22 +1105,8 @@ nav {
     transition: all 0.2s ease;
 }
 
-.challenge-card.featured {
-    border-color: var(--primary);
-    border-width: 2px;
-}
-
-.challenge-badge {
-    position: absolute;
-    top: -10px;
-    right: 1rem;
-    background: var(--button-bg, var(--primary));
-    color: var(--primary-text);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.25rem 0.75rem;
-    border-radius: 20px;
-    text-transform: uppercase;
+.challenge-card.wide {
+    grid-column: 1 / -1;
 }
 
 .challenge-card h3 {
@@ -1092,6 +1117,12 @@ nav {
 .challenge-client {
     font-size: 0.85rem;
     color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.challenge-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
     margin-bottom: 0.75rem;
 }
 
@@ -1100,6 +1131,57 @@ nav {
     color: var(--text-muted);
     margin-bottom: 1rem;
     line-height: 1.6;
+}
+
+.challenge-stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.challenge-stage h4 {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.challenge-stage p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+}
+
+.challenge-facts {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.challenge-facts dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.challenge-facts dd {
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+}
+
+.challenge-facts dd:last-child {
+    margin-bottom: 0;
+}
+
+/* Links inside running text need more than colour to stand out (WCAG 1.4.1) */
+.challenge-facts a,
+.project-description a,
+.block-description a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
 }
 
 .challenge-tech {
@@ -1194,25 +1276,6 @@ nav {
     line-height: 1.6;
 }
 
-.timeline-projects {
-    margin-top: 1rem;
-    list-style: none;
-}
-
-.mini-project {
-    background: var(--bg-body);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--primary);
-    padding: 0.75rem 1rem;
-    border-radius: 0 6px 6px 0;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.mini-project strong {
-    color: var(--text-main);
-}
 
 /* ==============================================
    PERSONAL PROJECTS
@@ -1220,47 +1283,10 @@ nav {
 
 .personal-projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
 }
 
-.personal-project {
-    background: var(--bg-body);
-    border: 1px solid var(--border);
-    padding: 1.25rem;
-    border-radius: 10px;
-    text-align: center;
-    transition: all 0.2s ease;
-}
-
-.project-icon {
-    font-size: 1.5rem;
-    display: block;
-    margin-bottom: 0.5rem;
-    color: var(--primary);
-}
-
-.project-icon .icon {
-    width: 1.5rem;
-    height: 1.5rem;
-}
-
-.personal-project h3 {
-    font-size: 0.95rem;
-    color: var(--text-main);
-    margin-bottom: 0.25rem;
-}
-.personal-project p {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-.personal-project .project-detail {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 0.5rem;
-    line-height: 1.5;
-}
 
 /* ==============================================
    CONNECT SECTION (on main page)

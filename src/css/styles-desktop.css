@@ -7,7 +7,6 @@
 .skill-category:hover,
 .block-card:hover,
 .challenge-card:hover,
-.personal-project:hover,
 .contact-card:hover,
 .contact-side-card:hover {
     border-color: var(--accent);
@@ -54,9 +53,6 @@
     }
     .blocks-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-    .personal-projects-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
     .featured-projects-grid {
         grid-template-columns: repeat(2, 1fr);
