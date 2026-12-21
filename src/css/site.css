@@ -1,0 +1,1282 @@
+/* ==============================================
+   vincenemeth.dev: one stylesheet for every page.
+
+   Layout: from 1024px, a sticky sidebar (name, actions, section links)
+   sits next to the content. Below 1024px, the sidebar becomes the top of
+   the page and a slim top bar holds the menu.
+
+   Themes: data-theme on <html> (src/js/theme.js sets it).
+   - dark: amber accent
+   - light: blue accent
+   - hc-dark, hc-light: high contrast
+   Every text colour meets WCAG AA (4.5:1) on every surface of its theme.
+   Form-control borders and focus rings meet 3:1.
+   ============================================== */
+
+:root,
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --surface: #15181e;
+    --surface-2: #1b1f26;
+    --border: #262a33;
+    --control-border: #636a78;
+    --text: #e8eaee;
+    --muted: #9aa1ad;
+    --faint: #858c99;
+    --accent: #e3b56b;
+    --on-accent: #0e1014;
+    --focus: #e3b56b;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f4;
+    --border: #e1e4ea;
+    --control-border: #7d8390;
+    --text: #14171c;
+    --muted: #4f5662;
+    --faint: #5f6672;
+    --accent: #1f5fcc;
+    --on-accent: #ffffff;
+    --focus: #1f5fcc;
+}
+
+[data-theme="hc-dark"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #000000;
+    --surface-2: #000000;
+    --border: #ffffff;
+    --control-border: #ffffff;
+    --text: #ffffff;
+    --muted: #f0f0f0;
+    --faint: #e0e0e0;
+    --accent: #ffd166;
+    --on-accent: #000000;
+    --focus: #ffd166;
+}
+
+[data-theme="hc-light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --border: #000000;
+    --control-border: #000000;
+    --text: #000000;
+    --muted: #1a1a1a;
+    --faint: #262626;
+    --accent: #0b3fa8;
+    --on-accent: #ffffff;
+    --focus: #0b3fa8;
+}
+
+:root {
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --sidebar: 330px;
+    --topbar: 56px;
+}
+
+/* ==============================================
+   BASE
+   ============================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--font);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    line-height: 1.25;
+}
+
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Links inside running text keep an underline, so colour is not the only cue. */
+.prose a,
+.card-facts a,
+.block-project a,
+.form-note a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+[data-theme^="hc"] :focus-visible {
+    outline-width: 3px;
+}
+
+.icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+/* ==============================================
+   LAYOUT
+   ============================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    column-gap: 72px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    grid-row: 1 / span 2;
+    align-self: start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    /* overflow clips at the padding box: leave room for focus outlines */
+    margin-inline: -12px;
+    padding-inline: 12px;
+}
+
+.sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 88px 0 40px;
+}
+
+main {
+    min-width: 0;
+    padding: 88px 0 24px;
+}
+
+.site-footer {
+    grid-column: 2;
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--border);
+    color: var(--faint);
+    font-size: 14px;
+}
+
+/* ==============================================
+   SIDEBAR: intro, actions, section links, social, theme
+   ============================================== */
+
+.name {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.name a {
+    color: inherit;
+}
+
+.role {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.lede {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 15.5px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 14px/1.2 var(--font);
+    cursor: pointer;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.btn-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.08);
+}
+
+[data-theme^="hc"] .btn-primary:hover {
+    filter: none;
+    text-decoration: underline;
+}
+
+.side-nav {
+    margin-top: 52px;
+}
+
+.side-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    color: var(--faint);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.side-nav a::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.2s ease;
+}
+
+.side-nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.side-nav a[aria-current] {
+    color: var(--text);
+}
+
+.side-nav a[aria-current]::before {
+    width: 36px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.sidebar-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.social {
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.social a {
+    color: var(--muted);
+}
+
+.social a:hover {
+    color: var(--text);
+}
+
+/* Theme switch: four swatch buttons. Each shows its theme's background and accent.
+   It needs JavaScript, so it shows only when theme.js has run. */
+.theme-switch {
+    display: none;
+    gap: 6px;
+}
+
+.js .theme-switch {
+    display: flex;
+}
+
+.theme-switch button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.theme-switch button[aria-pressed="true"] {
+    border: 2px solid var(--accent);
+}
+
+.swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(127, 127, 127, 0.5);
+}
+
+.swatch-dark { background: linear-gradient(135deg, #0e1014 50%, #e3b56b 50%); }
+.swatch-light { background: linear-gradient(135deg, #f7f8fa 50%, #1f5fcc 50%); }
+.swatch-hc-dark { background: linear-gradient(135deg, #000000 50%, #ffd166 50%); }
+.swatch-hc-light { background: linear-gradient(135deg, #ffffff 50%, #000000 50%); }
+
+/* Mobile top bar: hidden on desktop */
+.topbar {
+    display: none;
+}
+
+/* ==============================================
+   SECTIONS
+   ============================================== */
+
+main > section + section {
+    margin-top: 72px;
+}
+
+.section-label {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.section-sub {
+    margin: -12px 0 18px;
+    color: var(--faint);
+    font-size: 14px;
+}
+
+/* At a glance */
+.glance {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.glance li {
+    padding: 18px 20px;
+}
+
+.glance li + li {
+    border-left: 1px solid var(--border);
+}
+
+.glance-key {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.glance-text {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+}
+
+/* ==============================================
+   PROJECT CARDS
+   ============================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition: border-color 0.2s ease;
+}
+
+.card:hover,
+.card:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.card-wide {
+    grid-column: 1 / -1;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+}
+
+.card-head h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.card-date {
+    color: var(--faint);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.card-meta {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13.5px;
+}
+
+.card-desc {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.card-facts {
+    font-size: 14.5px;
+}
+
+.card > .card-facts {
+    margin-top: 10px;
+}
+
+.card-facts > div + div {
+    margin-top: 6px;
+}
+
+.card-facts dt {
+    display: inline;
+    margin-right: 6px;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.card-facts dd {
+    display: inline;
+    color: var(--muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 12.5px;
+}
+
+.tags li {
+    padding: 2px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+}
+
+/* "My role" / "How it works": closed by default, so the cards stay short. */
+.card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+.card-foot::before {
+    content: "";
+    flex-basis: 100%;
+    margin-bottom: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.card-more {
+    flex: 1 1 auto;
+}
+
+.card-more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+.card-more summary::-webkit-details-marker {
+    display: none;
+}
+
+.card-more summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.card-more[open] summary::after {
+    transform: translateY(1px) rotate(-135deg);
+}
+
+.card-more-body {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+.card-more .card-facts dd {
+    display: block;
+}
+
+/* The summary already says "My role": hide the repeated label on screen. */
+.card-more .card-facts dt.label-in-summary {
+    display: none;
+}
+
+.stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.stage h4 {
+    margin-bottom: 4px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.stage > p + .card-facts {
+    margin-top: 6px;
+}
+
+.card-link {
+    min-height: 28px;
+    padding-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==============================================
+   EXPERIENCE
+   ============================================== */
+
+.job {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.job:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.job-when {
+    padding-top: 2px;
+    color: var(--faint);
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.job h3 {
+    font-size: 16.5px;
+    font-weight: 600;
+}
+
+.job-org {
+    margin: 1px 0 6px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.job-desc {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ==============================================
+   SKILLS AND LANGUAGES: label / value rows
+   ============================================== */
+
+.rows > div {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 24px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+}
+
+.rows:last-child > div:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.rows dt {
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.rows dd {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.inline-list {
+    display: inline;
+}
+
+.inline-list li {
+    display: inline;
+}
+
+.inline-list li + li::before {
+    content: " · ";
+    color: var(--faint);
+}
+
+/* ==============================================
+   EDUCATION
+   ============================================== */
+
+.degree h3 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.degree p {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Year tabs. Without JavaScript, the tab list is hidden and every year shows. */
+.tabs {
+    display: none;
+    gap: 4px;
+    margin: 22px 0 16px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    width: fit-content;
+}
+
+.js .tabs {
+    display: flex;
+}
+
+.tabs [role="tab"] {
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 14px/1.2 var(--font);
+    cursor: pointer;
+}
+
+.tabs [role="tab"]:hover {
+    color: var(--text);
+}
+
+.tabs [role="tab"][aria-selected="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.tab-year {
+    margin-left: 6px;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+.year {
+    margin-top: 22px;
+}
+
+.js .year {
+    margin-top: 0;
+}
+
+.year-title {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.js .year-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.block {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+}
+
+.block-label {
+    color: var(--faint);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.block h4 {
+    margin-top: 4px;
+    font-size: 15.5px;
+    font-weight: 600;
+}
+
+.block-project {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.block-project summary {
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.block-project summary strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.block-project p {
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.block-desc {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14.5px;
+}
+
+/* ==============================================
+   CONTACT SECTION
+   ============================================== */
+
+.contact-lead {
+    max-width: 60ch;
+    font-size: 17px;
+}
+
+.contact .actions {
+    margin-top: 20px;
+}
+
+/* ==============================================
+   CONTACT PAGE
+   ============================================== */
+
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.page-intro {
+    margin-top: 10px;
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 16.5px;
+}
+
+.form {
+    display: grid;
+    gap: 18px;
+    margin-top: 32px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+/* The hCaptcha widget is 303px wide: scroll it rather than overflow the page. */
+.h-captcha {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 var(--font);
+}
+
+.field textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--faint);
+    opacity: 1;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+    border-color: var(--focus);
+    outline-offset: 0;
+}
+
+.form .btn {
+    justify-self: start;
+    min-height: 44px;
+    padding: 10px 22px;
+    font-size: 15px;
+}
+
+.form-note {
+    color: var(--faint);
+    font-size: 13.5px;
+}
+
+.honeypot {
+    display: none;
+}
+
+/* ==============================================
+   STANDALONE PAGE (thank you)
+   ============================================== */
+
+.center-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 32px 20px;
+}
+
+.center-card {
+    max-width: 480px;
+    text-align: center;
+}
+
+.center-card .page-intro {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.center-card .actions {
+    justify-content: center;
+}
+
+.center-card .site-footer {
+    margin-top: 40px;
+    padding: 20px 0 0;
+}
+
+/* ==============================================
+   BELOW 1024PX: top bar, menu, single column
+   ============================================== */
+
+@media (max-width: 1023px) {
+    html {
+        scroll-padding-top: calc(var(--topbar) + 16px);
+    }
+
+    .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: var(--topbar);
+        padding: 0 20px;
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+
+    [data-theme^="hc"] .topbar {
+        background: var(--bg);
+    }
+
+    .topbar-brand {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .topbar .btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 999px;
+    }
+
+    .menu-btn {
+        display: none;
+        place-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        cursor: pointer;
+    }
+
+    .js .menu-btn {
+        display: grid;
+    }
+
+    .menu-btn span {
+        display: block;
+        width: 16px;
+        height: 1.5px;
+        background: var(--text);
+        transition: transform 0.2s ease;
+    }
+
+    .menu-btn[aria-expanded="true"] span:first-child {
+        transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .menu-btn[aria-expanded="true"] span:last-child {
+        transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+        position: absolute;
+        top: calc(var(--topbar) - 1px);
+        left: 0;
+        right: 0;
+        padding: 8px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        max-height: calc(100vh - var(--topbar));
+        max-height: calc(100dvh - var(--topbar));
+        overflow-y: auto;
+    }
+
+    .mobile-menu[hidden] {
+        display: none;
+    }
+
+    .mobile-menu a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+        font-weight: 500;
+    }
+
+    .mobile-menu a[aria-current] {
+        color: var(--accent);
+    }
+
+    .mobile-menu .theme-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .layout {
+        display: block;
+        padding: 0 20px;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .sidebar-inner {
+        padding: 40px 0 8px;
+    }
+
+    .name {
+        font-size: 34px;
+    }
+
+    /* Without JS there is no menu button: keep the section links visible. */
+    .js .side-nav,
+    .js .sidebar-foot .theme-switch {
+        display: none;
+    }
+
+    .sidebar-foot {
+        margin-top: 20px;
+        padding-top: 0;
+    }
+
+    main {
+        padding-top: 32px;
+    }
+
+    main > section + section {
+        margin-top: 56px;
+    }
+
+    .site-footer {
+        padding: 24px 0 40px;
+    }
+}
+
+@media (max-width: 720px) {
+    .glance {
+        grid-template-columns: 1fr;
+    }
+
+    .glance li + li {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .cards,
+    .stages,
+    .blocks,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .job,
+    .rows > div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .form {
+        padding: 20px;
+    }
+
+    .tabs {
+        width: 100%;
+    }
+
+    .tabs [role="tab"] {
+        flex: 1;
+        padding: 6px 8px;
+    }
+
+    .tab-year {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media print {
+    /* Dark text on white paper, whatever theme is active. */
+    :root,
+    :root[data-theme] {
+        --bg: #fff;
+        --surface: #fff;
+        --surface-2: #fff;
+        --border: #999;
+        --control-border: #666;
+        --text: #000;
+        --muted: #222;
+        --faint: #333;
+        --accent: #000;
+        --on-accent: #fff;
+    }
+
+    .topbar,
+    .side-nav,
+    .theme-switch,
+    .tabs,
+    .skip-link {
+        display: none !important;
+    }
+
+    .year[hidden] {
+        display: block;
+    }
+
+    .js .year-title {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 24px 0 8px;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+        white-space: normal;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+    }
+}

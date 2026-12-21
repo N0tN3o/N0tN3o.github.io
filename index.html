@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="slate-dark">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Vince Németh — ML / AI Engineer and BSc Applied Data Science & AI student at Breda University of Applied Sciences. Deep learning, computer vision, robotics, RAG systems, and production ML engineering.">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0e1014">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -16,14 +16,12 @@
 
     <title>Vince Németh | ML / AI Engineer</title>
     <link rel="canonical" href="https://vincenemeth.dev/">
-    <link rel="stylesheet" href="./src/css/styles-base.css">
-    <link rel="stylesheet" href="./src/css/styles-desktop.css" media="(min-width: 1024px)">
-    <link rel="stylesheet" href="./src/css/styles-mobile.css" media="(max-width: 1023px)">
+    <link rel="stylesheet" href="./src/css/site.css">
     <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="./images/favicon.svg" type="image/svg+xml">
 
-    <!-- Theme: apply immediately to prevent FOUC -->
-    <script src="./src/js/theme-picker.js"></script>
+    <!-- Theme: apply before the first paint, so the page does not flash -->
+    <script src="./src/js/theme.js"></script>
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -48,139 +46,101 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <div class="bg-animation"></div>
-    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <button class="mobile-menu-toggle" id="hamburgerBtn" aria-label="Toggle navigation">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+    <!-- Top bar: shown below 1024px only -->
+    <nav class="topbar" aria-label="Site">
+        <a class="topbar-brand" href="#home">Vince Németh</a>
+        <div class="topbar-actions">
+            <a class="btn" href="docs/VinceNemeth_CV.pdf" download>CV<span class="visually-hidden"> (PDF)</span></a>
+            <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+                <span></span><span></span>
             </button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
+        </div>
+        <div class="mobile-menu" id="mobileMenu" hidden>
+            <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#industry">Industry</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
-                <li><a href="#academic">Academic</a></li>
-                <li><a href="./contact.html">Contact</a></li>
-                <li>
-                    <a href="docs/VinceNemeth_CV.pdf" class="nav-cv-link" download>
-                        <svg class="icon"><use href="./images/icons.svg#icon-download"/></svg>
-                        CV
-                    </a>
-                </li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
+            <div class="theme-row">
+                <span id="themeLabelMenu">Theme</span>
+                <div class="theme-switch" role="group" aria-labelledby="themeLabelMenu">
+                    <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark"><span class="swatch swatch-dark"></span><span class="visually-hidden">Dark</span></button>
+                    <button type="button" data-theme-choice="light" aria-pressed="false" title="Light"><span class="swatch swatch-light"></span><span class="visually-hidden">Light</span></button>
+                    <button type="button" data-theme-choice="hc-dark" aria-pressed="false" title="High contrast dark"><span class="swatch swatch-hc-dark"></span><span class="visually-hidden">High contrast dark</span></button>
+                    <button type="button" data-theme-choice="hc-light" aria-pressed="false" title="High contrast light"><span class="swatch swatch-hc-light"></span><span class="visually-hidden">High contrast light</span></button>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <main id="main-content">
-    <!-- Hero Section -->
-    <section id="home" class="section hero">
-        <div class="container">
-            <div class="hero-content">
-                <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name" data-cv="name">Vince Németh</h1>
-                <p class="hero-title" data-cv="title">ML / AI Engineer · BSc Applied Data Science &amp; AI student</p>
-                <p class="hero-description" data-cv="summary">
-                    I build machine learning systems end to end: the data pipelines, the models, and the infrastructure that runs them.
-                </p>
-                <div class="hero-cta">
-                    <a href="docs/VinceNemeth_CV.pdf" class="cta-button primary" download>
-                        <svg class="icon" aria-hidden="true"><use href="./images/icons.svg#icon-download"/></svg>
-                        Download CV (PDF)
-                    </a>
-                    <a href="./contact.html" class="cta-button secondary">
-                        <svg class="icon" aria-hidden="true"><use href="./images/icons.svg#icon-paper-plane"/></svg>
-                        Contact me
-                    </a>
+    <div class="layout">
+        <header class="sidebar">
+            <div class="sidebar-inner">
+                <div class="intro" id="home">
+                    <h1 class="name" data-cv="name">Vince Németh</h1>
+                    <p class="role" data-cv="title">ML / AI Engineer · BSc Applied Data Science &amp; AI student</p>
+                    <p class="lede" data-cv="summary">I build machine learning systems end to end: the data pipelines, the models, and the infrastructure that runs them.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="docs/VinceNemeth_CV.pdf" download>Download CV<span class="visually-hidden"> (PDF)</span></a>
+                        <a class="btn" href="./contact.html">Contact me</a>
+                    </div>
                 </div>
-                <ul class="hero-links" data-cv="links">
-                    <li>
-                        <a href="https://github.com/N0tN3o" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true"><use href="./images/icons.svg#icon-github"/></svg>
-                            GitHub<span class="visually-hidden"> (opens in a new tab)</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://linkedin.com/in/vince-nemeth/" target="_blank" rel="noopener noreferrer">
-                            <svg class="icon" aria-hidden="true"><use href="./images/icons.svg#icon-linkedin"/></svg>
-                            LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-                        </a>
-                    </li>
-                </ul>
+
+                <nav class="side-nav" aria-label="Sections">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#education">Education</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-foot">
+                    <ul class="social" data-cv="links">
+                        <li><a href="https://github.com/N0tN3o" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://linkedin.com/in/vince-nemeth/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                    <div class="theme-switch" role="group" aria-label="Theme">
+                        <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark"><span class="swatch swatch-dark"></span><span class="visually-hidden">Dark</span></button>
+                        <button type="button" data-theme-choice="light" aria-pressed="false" title="Light"><span class="swatch swatch-light"></span><span class="visually-hidden">Light</span></button>
+                        <button type="button" data-theme-choice="hc-dark" aria-pressed="false" title="High contrast dark"><span class="swatch swatch-hc-dark"></span><span class="visually-hidden">High contrast dark</span></button>
+                        <button type="button" data-theme-choice="hc-light" aria-pressed="false" title="High contrast light"><span class="swatch swatch-hc-light"></span><span class="visually-hidden">High contrast light</span></button>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">About Me</h2>
-                <p class="about-description">
-                    I study Applied Data Science &amp; AI at Breda University of Applied Sciences (graduating 2027) and work as a Data &amp; AI Engineer intern at Valeo eAutomotive Hungary Kft. I work on every layer of an ML system: the <strong>models</strong>, the <strong>data pipelines and databases</strong>, and the <strong>deployment</strong>, from Azure ML to a Jetson Nano.
-                </p>
-
-                <div class="about-grid">
-                    <article class="about-item">
-                        <div class="about-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-globe"/></svg>
-                        </div>
-                        <h3>Languages</h3>
-                        <p data-cv="languages">English (Fluent, Cambridge C1) · Hungarian (Native) · French (Intermediate)</p>
-                    </article>
-                    <article class="about-item">
-                        <div class="about-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-wrench"/></svg>
-                        </div>
-                        <h3>Interests</h3>
-                        <p data-cv="interests">Homelabs (TrueNAS/Docker) · Game Dev (Godot) · Open Source Tools</p>
-                    </article>
-                </div>
+        <main id="main-content">
+            <section id="about" aria-labelledby="about-title">
+                <h2 class="visually-hidden" id="about-title">About</h2>
+                <ul class="glance">
+                    <li><span class="glance-key">Now</span><span class="glance-text">Data &amp; AI Engineer intern at Valeo eAutomotive Hungary Kft.</span></li>
+                    <li><span class="glance-key">End to end</span><span class="glance-text">Models, data pipelines and deployment, from Azure ML to a Jetson Nano.</span></li>
+                    <li><span class="glance-key">Real clients</span><span class="glance-text">Built for NPEC, Tobroco-Giant and studio KASBOEK. One piece went on tour.</span></li>
+                </ul>
             </section>
-        </div>
-    </section>
 
-    <!-- Featured Projects Section (own top-level section) -->
-    <section id="projects" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Client projects through Breda University of Applied Sciences</p>
-                
-                <div class="featured-projects-grid" data-cv="client-projects">
-                    <article class="challenge-card wide">
-                        <h3>NPEC Root Phenotyping: from Robot to Platform</h3>
-                        <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre (NPEC)</p>
-                        <p class="challenge-meta">Two study-block projects · 2025–26</p>
-                        <p class="challenge-description">
-                            Automated root phenotyping for NPEC's Hades robot, built in two university projects.
-                        </p>
-                        <div class="challenge-stages">
-                            <div class="challenge-stage">
-                                <h4>Part 1 · Individual project</h4>
-                                <dl class="challenge-facts">
-                                    <dt>My role</dt>
-                                    <dd>I built all of it: a Deep ResUNet that segments the roots, root-length and root-tip detection, and PID and reinforcement-learning control that moves the Opentrons OT-2 robot to each root tip.</dd>
-                                </dl>
-                            </div>
-                            <div class="challenge-stage">
-                                <h4>Part 2 · Team of 5</h4>
-                                <p>We turned the model into a web app and API that run on Docker, on-premise or on Azure ML.</p>
-                                <dl class="challenge-facts">
-                                    <dt>My role</dt>
-                                    <dd>I owned the PostgreSQL database and built the lineage tracker, which traces any result or error back to the model, dataset and commit behind it. I also wrote the Azure data functions and helped with the datasets and the on-premise Docker deployment.</dd>
-                                    <dt>Result</dt>
-                                    <dd>A production-style deployment that NPEC staff tried at the final demo.</dd>
-                                </dl>
-                            </div>
+            <section id="projects" aria-labelledby="projects-title">
+                <h2 class="section-label" id="projects-title">Client projects</h2>
+                <p class="section-sub">University projects for industry clients at Breda University of Applied Sciences</p>
+                <div class="cards" data-cv="client-projects">
+                    <article class="card card-wide">
+                        <div class="card-head">
+                            <h3>NPEC Root Phenotyping: from Robot to Platform</h3>
+                            <span class="card-date">2025–26</span>
                         </div>
-                        <ul class="challenge-tech">
+                        <p class="card-meta"><span class="card-client">Netherlands Plant Eco-phenotyping Centre (NPEC)</span> · <span class="card-kind">Two study-block projects</span></p>
+                        <p class="card-desc">Automated root phenotyping for NPEC's Hades robot, built in two university projects.</p>
+                        <dl class="card-facts">
+                            <div><dt>Result</dt><dd>A production-style deployment that NPEC staff tried at the final demo.</dd></div>
+                        </dl>
+                        <ul class="tags">
                             <li>Python</li>
                             <li>ResUNet</li>
                             <li>PID / RL</li>
@@ -190,44 +150,66 @@
                             <li>Azure ML</li>
                             <li>Docker</li>
                         </ul>
+                        <div class="card-foot">
+                            <details class="card-more">
+                                <summary>My role</summary>
+                                <div class="card-more-body stages">
+                                    <div class="stage">
+                                        <h4>Part 1 · Individual project</h4>
+                                        <dl class="card-facts">
+                                            <div><dt class="label-in-summary">My role</dt><dd>I built all of it: a Deep ResUNet that segments the roots, root-length and root-tip detection, and PID and reinforcement-learning control that moves the Opentrons OT-2 robot to each root tip.</dd></div>
+                                        </dl>
+                                    </div>
+                                    <div class="stage">
+                                        <h4>Part 2 · Team of 5</h4>
+                                        <p>We turned the model into a web app and API that run on Docker, on-premise or on Azure ML.</p>
+                                        <dl class="card-facts">
+                                            <div><dt class="label-in-summary">My role</dt><dd>I owned the PostgreSQL database and built the lineage tracker, which traces any result or error back to the model, dataset and commit behind it. I also wrote the Azure data functions and helped with the datasets and the on-premise Docker deployment.</dd></div>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
                     </article>
 
-                    <article class="challenge-card">
-                        <h3>Tobroco Engineering Assistant</h3>
-                        <p class="challenge-client">Tobroco-Giant</p>
-                        <p class="challenge-meta">Two-week client challenge · 2025–26</p>
-                        <p class="challenge-description">
-                            A RAG assistant that searches engineering manuals, answers from the source text, and helps write new content.
-                        </p>
-                        <dl class="challenge-facts">
-                            <dt>My role</dt>
-                            <dd>I built the whole system: ingestion, embeddings and the ChromaDB store, retrieval, the database, the FastAPI backend, a file watcher for new documents, and the frontend.</dd>
-                            <dt>Result</dt>
-                            <dd>Demoed to Tobroco-Giant, who asked to continue the development.</dd>
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Tobroco Engineering Assistant</h3>
+                            <span class="card-date">2025–26</span>
+                        </div>
+                        <p class="card-meta"><span class="card-client">Tobroco-Giant</span> · <span class="card-kind">Two-week client challenge</span></p>
+                        <p class="card-desc">A RAG assistant that searches engineering manuals, answers from the source text, and helps write new content.</p>
+                        <dl class="card-facts">
+                            <div><dt>Result</dt><dd>Demoed to Tobroco-Giant, who asked to continue the development.</dd></div>
                         </dl>
-                        <ul class="challenge-tech">
+                        <ul class="tags">
                             <li>Python</li>
                             <li>FastAPI</li>
                             <li>ChromaDB</li>
                             <li>Embeddings</li>
                             <li>RAG</li>
                         </ul>
+                        <div class="card-foot">
+                            <details class="card-more">
+                                <summary>My role</summary>
+                                <dl class="card-facts card-more-body">
+                                    <div><dt class="label-in-summary">My role</dt><dd>I built the whole system: ingestion, embeddings and the ChromaDB store, retrieval, the database, the FastAPI backend, a file watcher for new documents, and the frontend.</dd></div>
+                                </dl>
+                            </details>
+                        </div>
                     </article>
 
-                    <article class="challenge-card">
-                        <h3>Latent Space: Through the Eyes of the Algorithm</h3>
-                        <p class="challenge-client">studio KASBOEK</p>
-                        <p class="challenge-meta">Client challenge · 2025–26</p>
-                        <p class="challenge-description">
-                            An art installation that tracks a visitor's gaze, turns it into a drawing, classifies it with ResNet50, and prints an LLM-written reading as a keepsake.
-                        </p>
-                        <dl class="challenge-facts">
-                            <dt>My role</dt>
-                            <dd>About twelve students started; I was one of the three who finished. I worked on every part: iris tracking, gaze drawing, the networking between the Jetson Nano, the Pi 4 print kiosk and the printer, and the deployment.</dd>
-                            <dt>Result</dt>
-                            <dd>studio KASBOEK exhibited it and took it on tour.</dd>
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>Latent Space: Through the Eyes of the Algorithm</h3>
+                            <span class="card-date">2025–26</span>
+                        </div>
+                        <p class="card-meta"><span class="card-client">studio KASBOEK</span> · <span class="card-kind">Client challenge</span></p>
+                        <p class="card-desc">An art installation that tracks a visitor's gaze, turns it into a drawing, classifies it with ResNet50, and prints an LLM-written reading as a keepsake.</p>
+                        <dl class="card-facts">
+                            <div><dt>Result</dt><dd>studio KASBOEK exhibited it and took it on tour.</dd></div>
                         </dl>
-                        <ul class="challenge-tech">
+                        <ul class="tags">
                             <li>Python</li>
                             <li>MediaPipe</li>
                             <li>ResNet50</li>
@@ -235,49 +217,54 @@
                             <li>Jetson Nano</li>
                             <li>Raspberry Pi</li>
                         </ul>
-                        <a class="challenge-link" href="https://github.com/N0tN3o/latent-space" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <div class="card-foot">
+                            <details class="card-more">
+                                <summary>My role</summary>
+                                <dl class="card-facts card-more-body">
+                                    <div><dt class="label-in-summary">My role</dt><dd>About twelve students started; I was one of the three who finished. I worked on every part: iris tracking, gaze drawing, the networking between the Jetson Nano, the Pi 4 print kiosk and the printer, and the deployment.</dd></div>
+                                </dl>
+                            </details>
+                            <a class="card-link" href="https://github.com/N0tN3o/latent-space" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </div>
                     </article>
                 </div>
             </section>
 
-            <!-- Personal Projects -->
-            <section class="content-section">
-                <h2 class="section-title">Personal Projects</h2>
-                <p class="section-subtitle">Solo projects outside university and work</p>
-                <div class="personal-projects-grid" data-cv="personal-projects">
-                    <article class="challenge-card">
-                        <h3>MNIST 3D: Watch a CNN Decide</h3>
-                        <p class="challenge-meta">2026</p>
-                        <p class="challenge-description">
-                            Draw a digit on a tablet and watch a CNN classify it in 3D on a big screen, layer by layer. It runs offline on one PC.
-                        </p>
-                        <dl class="challenge-facts">
-                            <dt>Result</dt>
-                            <dd>Shown live with the VeszprémVibe community at <a href="https://aiejszakaja2026.com/" target="_blank" rel="noopener noreferrer"><span lang="hu">AIéjszakája</span><span class="visually-hidden"> (opens in a new tab)</span></a> (University of Pannonia, Veszprém), November 2026.</dd>
+            <section id="personal" aria-labelledby="personal-title">
+                <h2 class="section-label" id="personal-title">Personal projects</h2>
+                <p class="section-sub">Solo projects outside university and work</p>
+                <div class="cards" data-cv="personal-projects">
+                    <article class="card card-wide">
+                        <div class="card-head">
+                            <h3>MNIST 3D: Watch a CNN Decide</h3>
+                            <span class="card-date">2026</span>
+                        </div>
+                        <p class="card-desc">Draw a digit on a tablet and watch a CNN classify it in 3D on a big screen, layer by layer. It runs offline on one PC.</p>
+                        <dl class="card-facts">
+                            <div><dt>Result</dt><dd>Shown live with the VeszprémVibe community at <a href="https://aiejszakaja2026.com/" target="_blank" rel="noopener noreferrer"><span lang="hu">AIéjszakája</span><span class="visually-hidden"> (opens in a new tab)</span></a> (University of Pannonia, Veszprém), November 2026.</dd></div>
                         </dl>
-                        <ul class="challenge-tech">
+                        <ul class="tags">
                             <li>Python</li>
                             <li>PyTorch</li>
                             <li>CNN</li>
                             <li>FastAPI</li>
                             <li>Three.js</li>
                         </ul>
-                        <a class="challenge-link" href="https://github.com/N0tN3o/mnist3d" target="_blank" rel="noopener noreferrer">View the code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        <div class="card-foot">
+                            <a class="card-link" href="https://github.com/N0tN3o/mnist3d" target="_blank" rel="noopener noreferrer">Code on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                        </div>
                     </article>
 
-                    <article class="challenge-card">
-                        <h3>n8n Workshop Spawner</h3>
-                        <p class="challenge-meta">2026</p>
-                        <p class="challenge-description">
-                            Gives each of up to 15 workshop participants their own n8n instance in the browser, served from one laptop, with no installation.
-                        </p>
-                        <dl class="challenge-facts">
-                            <dt>How it works</dt>
-                            <dd>A gateway routes each participant to a hardened, pre-warmed container. An admin console manages every instance.</dd>
-                            <dt>Status</dt>
-                            <dd>Planned for an upcoming VeszprémVibe workshop.</dd>
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>n8n Workshop Spawner</h3>
+                            <span class="card-date">2026</span>
+                        </div>
+                        <p class="card-desc">Gives each of up to 15 workshop participants their own n8n instance in the browser, served from one laptop, with no installation.</p>
+                        <dl class="card-facts">
+                            <div><dt>Status</dt><dd>Planned for an upcoming VeszprémVibe workshop.</dd></div>
                         </dl>
-                        <ul class="challenge-tech">
+                        <ul class="tags">
                             <li>Python</li>
                             <li>Docker</li>
                             <li>nginx</li>
@@ -285,21 +272,26 @@
                             <li>n8n</li>
                             <li>k6</li>
                         </ul>
+                        <div class="card-foot">
+                            <details class="card-more">
+                                <summary>How it works</summary>
+                                <dl class="card-facts card-more-body">
+                                    <div><dt class="label-in-summary">How it works</dt><dd>A gateway routes each participant to a hardened, pre-warmed container. An admin console manages every instance.</dd></div>
+                                </dl>
+                            </details>
+                        </div>
                     </article>
 
-                    <article class="challenge-card">
-                        <h3>World Cup 2026 Tipster</h3>
-                        <p class="challenge-meta">2026</p>
-                        <p class="challenge-description">
-                            Predicts World Cup 2026 scores for a family prediction pool, running on a Raspberry Pi 4.
-                        </p>
-                        <dl class="challenge-facts">
-                            <dt>How it works</dt>
-                            <dd>A Poisson model simulates the tournament 10,000 times and picks the tip with the most expected points under the pool's rules, not just the likeliest score.</dd>
-                            <dt>Result</dt>
-                            <dd>Top three in the family pool.</dd>
+                    <article class="card">
+                        <div class="card-head">
+                            <h3>World Cup 2026 Tipster</h3>
+                            <span class="card-date">2026</span>
+                        </div>
+                        <p class="card-desc">Predicts World Cup 2026 scores for a family prediction pool, running on a Raspberry Pi&nbsp;4.</p>
+                        <dl class="card-facts">
+                            <div><dt>Result</dt><dd>Top three in the family pool.</dd></div>
                         </dl>
-                        <ul class="challenge-tech">
+                        <ul class="tags">
                             <li>Python</li>
                             <li>Poisson Model</li>
                             <li>Monte Carlo</li>
@@ -307,361 +299,217 @@
                             <li>FastAPI</li>
                             <li>Raspberry Pi</li>
                         </ul>
-                    </article>
-                </div>
-            </section>
-        </div>
-    </section>
-
-    <!-- Industry & Experience Section -->
-    <section id="industry" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Industry Experience</h2>
-                
-                <div class="experience-timeline" data-cv="experience">
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2026-09-01">Sep 2026 — Present</time>
-                            <h3 class="timeline-title">Data &amp; AI Engineer Intern</h3>
-                            <p class="timeline-org">Valeo eAutomotive Hungary Kft.</p>
-                            <p class="timeline-description">
-                                I develop ML models, statistics and data analysis on production data, with guidance from senior engineers. Details are under NDA.
-                            </p>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2023">2023 — Sep 2026</time>
-                            <h3 class="timeline-title">Freelance Software Engineer</h3>
-                            <p class="timeline-org">Independent</p>
-                            <p class="timeline-description">
-                                Custom software and self-hosted infrastructure for clients.
-                            </p>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2025-07">Jul 2025 — Aug 2025</time>
-                            <h3 class="timeline-title">Junior Software Developer</h3>
-                            <p class="timeline-org">Valeo</p>
-                            <p class="timeline-description">
-                                Built tools that analyse test data (1M+ records, 100+ product SKUs) with automated anomaly detection and reporting. Created a Cpk analysis app that replaced manual spreadsheets for 2 engineering teams.
-                            </p>
-                        </div>
-                    </article>
-                    
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <time class="timeline-date" datetime="2024-07">Jul 2024 — Aug 2024</time>
-                            <h3 class="timeline-title">Supplier Quality Assurance Assistant</h3>
-                            <p class="timeline-org">Valeo</p>
-                            <p class="timeline-description">
-                                Supported 3 supplier audits and process data analysis.
-                            </p>
+                        <div class="card-foot">
+                            <details class="card-more">
+                                <summary>How it works</summary>
+                                <dl class="card-facts card-more-body">
+                                    <div><dt class="label-in-summary">How it works</dt><dd>A Poisson model simulates the tournament 10,000 times and picks the tip with the most expected points under the pool's rules, not just the likeliest score.</dd></div>
+                                </dl>
+                            </details>
                         </div>
                     </article>
                 </div>
             </section>
-        </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Technical Stack</h2>
-                <div class="skills-grid" data-cv="skills">
-                    <div class="skill-category">
-                        <h3>Languages &amp; Backend</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">Python</li>
-                            <li class="skill-tag">SQL</li>
-                            <li class="skill-tag">FastAPI</li>
-                            <li class="skill-tag">PostgreSQL</li>
-                            <li class="skill-tag">SQLAlchemy</li>
-                            <li class="skill-tag">Alembic</li>
-                            <li class="skill-tag">PySide6 (Qt)</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>AI &amp; Deep Learning</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">PyTorch</li>
-                            <li class="skill-tag">TensorFlow</li>
-                            <li class="skill-tag">Transformers (RoBERTa)</li>
-                            <li class="skill-tag">CNNs</li>
-                            <li class="skill-tag">ResUNet</li>
-                            <li class="skill-tag">ResNet50</li>
-                            <li class="skill-tag">LSTM</li>
-                            <li class="skill-tag">MediaPipe</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>NLP &amp; LLMs</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">LLMs</li>
-                            <li class="skill-tag">RAG Systems</li>
-                            <li class="skill-tag">ChromaDB</li>
-                            <li class="skill-tag">Embeddings</li>
-                            <li class="skill-tag">Emotion Classification</li>
-                            <li class="skill-tag">Speech-to-Text</li>
-                            <li class="skill-tag">Machine Translation</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>MLOps &amp; Cloud</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">Azure ML</li>
-                            <li class="skill-tag">MLflow</li>
-                            <li class="skill-tag">Docker</li>
-                            <li class="skill-tag">Portainer</li>
-                            <li class="skill-tag">CI/CD (GitHub Actions)</li>
-                            <li class="skill-tag">Model Versioning &amp; Lineage</li>
-                            <li class="skill-tag">Automated Retraining</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Robotics &amp; Control</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">PID Control</li>
-                            <li class="skill-tag">Reinforcement Learning</li>
-                            <li class="skill-tag">Opentrons OT-2</li>
-                            <li class="skill-tag">Hardware Integration</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h3>DevOps &amp; Infrastructure</h3>
-                        <ul class="skill-tags">
-                            <li class="skill-tag">Linux / Bash</li>
-                            <li class="skill-tag">Git / GitHub</li>
-                            <li class="skill-tag">Traefik</li>
-                            <li class="skill-tag">Self-Hosting</li>
-                        </ul>
-                    </div>
-                </div>
+            <section id="experience" aria-labelledby="experience-title">
+                <h2 class="section-label" id="experience-title">Experience</h2>
+                <ol class="jobs" data-cv="experience">
+                    <li class="job">
+                        <p class="job-when"><time datetime="2026-09-01">Sep 2026</time> – Present</p>
+                        <div>
+                            <h3>Data &amp; AI Engineer Intern</h3>
+                            <p class="job-org">Valeo eAutomotive Hungary Kft.</p>
+                            <p class="job-desc">I develop ML models, statistics and data analysis on production data, with guidance from senior engineers. Details are under NDA.</p>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <p class="job-when"><time datetime="2023">2023</time> – <time datetime="2026-09">Sep 2026</time></p>
+                        <div>
+                            <h3>Freelance Software Engineer</h3>
+                            <p class="job-org">Independent</p>
+                            <p class="job-desc">Custom software and self-hosted infrastructure for clients.</p>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <p class="job-when"><time datetime="2025-07">Jul 2025</time> – <time datetime="2025-08">Aug 2025</time></p>
+                        <div>
+                            <h3>Junior Software Developer</h3>
+                            <p class="job-org">Valeo</p>
+                            <p class="job-desc">Built tools that analyse test data (1M+ records, 100+ product SKUs) with automated anomaly detection and reporting. Created a Cpk analysis app that replaced manual spreadsheets for 2 engineering teams.</p>
+                        </div>
+                    </li>
+                    <li class="job">
+                        <p class="job-when"><time datetime="2024-07">Jul 2024</time> – <time datetime="2024-08">Aug 2024</time></p>
+                        <div>
+                            <h3>Supplier Quality Assurance Assistant</h3>
+                            <p class="job-org">Valeo</p>
+                            <p class="job-desc">Supported 3 supplier audits and process data analysis.</p>
+                        </div>
+                    </li>
+                </ol>
             </section>
-        </div>
-    </section>
 
-    <!-- Academic Journey Section -->
-    <section id="academic" class="section">
-        <div class="container">
-            <section class="content-section">
-                <h2 class="section-title">Academic Journey</h2>
-                <p class="section-subtitle"><span data-cv="degree">BSc Applied Data Science &amp; AI</span> at <span data-cv="school">Breda University of Applied Sciences</span> · Graduating <span data-cv="graduation">2027</span></p>
-                
-                <div class="year-tabs" role="tablist">
-                    <button class="year-tab" data-year="1" role="tab" aria-selected="false">Year 1</button>
-                    <button class="year-tab active" data-year="2" role="tab" aria-selected="true">Year 2</button>
-                    <button class="year-tab" data-year="3" role="tab" aria-selected="false">Year 3</button>
+            <section id="skills" aria-labelledby="skills-title">
+                <h2 class="section-label" id="skills-title">Skills</h2>
+                <dl class="rows" data-cv="skills">
+                    <div class="skill">
+                        <dt>Languages &amp; Backend</dt>
+                        <dd><ul class="inline-list"><li>Python</li><li>SQL</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li><li>PySide6 (Qt)</li></ul></dd>
+                    </div>
+                    <div class="skill">
+                        <dt>AI &amp; Deep Learning</dt>
+                        <dd><ul class="inline-list"><li>PyTorch</li><li>TensorFlow</li><li>Transformers (RoBERTa)</li><li>CNNs</li><li>ResUNet</li><li>ResNet50</li><li>LSTM</li><li>MediaPipe</li></ul></dd>
+                    </div>
+                    <div class="skill">
+                        <dt>NLP &amp; LLMs</dt>
+                        <dd><ul class="inline-list"><li>LLMs</li><li>RAG Systems</li><li>ChromaDB</li><li>Embeddings</li><li>Emotion Classification</li><li>Speech-to-Text</li><li>Machine Translation</li></ul></dd>
+                    </div>
+                    <div class="skill">
+                        <dt>MLOps &amp; Cloud</dt>
+                        <dd><ul class="inline-list"><li>Azure ML</li><li>MLflow</li><li>Docker</li><li>Portainer</li><li>CI/CD (GitHub Actions)</li><li>Model Versioning &amp; Lineage</li><li>Automated Retraining</li></ul></dd>
+                    </div>
+                    <div class="skill">
+                        <dt>Robotics &amp; Control</dt>
+                        <dd><ul class="inline-list"><li>PID Control</li><li>Reinforcement Learning</li><li>Opentrons OT-2</li><li>Hardware Integration</li></ul></dd>
+                    </div>
+                    <div class="skill">
+                        <dt>DevOps &amp; Infrastructure</dt>
+                        <dd><ul class="inline-list"><li>Linux / Bash</li><li>Git / GitHub</li><li>Traefik</li><li>Self-Hosting</li></ul></dd>
+                    </div>
+                </dl>
+                <dl class="rows">
+                    <div>
+                        <dt>Spoken languages</dt>
+                        <dd data-cv="languages">English (Fluent, Cambridge C1) · Hungarian (Native) · French (Intermediate)</dd>
+                    </div>
+                    <div>
+                        <dt>Interests</dt>
+                        <dd data-cv="interests">Homelabs (TrueNAS/Docker) · Game Dev (Godot) · Open Source Tools</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section id="education" aria-labelledby="education-title">
+                <h2 class="section-label" id="education-title">Education</h2>
+                <div class="degree">
+                    <h3 data-cv="degree">BSc Applied Data Science &amp; AI</h3>
+                    <p><span data-cv="school">Breda University of Applied Sciences</span> · <span data-cv="start">2024</span> – <span data-cv="graduation">2027</span> (expected)</p>
                 </div>
 
-                <!-- Year 1 -->
-                <section class="year-content" data-year="1" role="tabpanel">
-                    <header class="year-header">
-                        <h3>Foundation Year <span class="year-badge">2024-2025</span></h3>
-                    </header>
-                    <div class="blocks-grid">
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block A</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
+                <div class="tabs" role="tablist" aria-label="Study year">
+                    <button type="button" role="tab" id="tab-year-1" aria-controls="year-1" aria-selected="false" tabindex="-1">Year 1 <span class="tab-year">2024–25</span></button>
+                    <button type="button" role="tab" id="tab-year-2" aria-controls="year-2" aria-selected="true">Year 2 <span class="tab-year">2025–26</span></button>
+                    <button type="button" role="tab" id="tab-year-3" aria-controls="year-3" aria-selected="false" tabindex="-1">Year 3 <span class="tab-year">2026–27</span></button>
+                </div>
+
+                <div class="year" id="year-1" role="tabpanel" aria-labelledby="tab-year-1">
+                    <p class="year-title">Year 1 · 2024–25</p>
+                    <ul class="blocks">
+                        <li class="block">
+                            <p class="block-label">Block A · 15 ECTS</p>
                             <h4>Introduction to Data Science</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">SDG Sustainable Mobility Dashboard</span></summary>
-                                    <p class="project-description">Interactive dashboard assessing plug-in hybrids and hybrids as sustainable alternatives to combustion vehicles, focusing on SDGs 11 &amp; 13.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block B</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
+                            <details class="block-project">
+                                <summary>Project: <strong>SDG Sustainable Mobility Dashboard</strong></summary>
+                                <p>Interactive dashboard assessing plug-in hybrids and hybrids as sustainable alternatives to combustion vehicles, focusing on SDGs 11 &amp; 13.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block B · 15 ECTS</p>
                             <h4>Machine Learning</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Diabetes Patient Outcome Prediction</span></summary>
-                                    <p class="project-description">ML system predicting hospital stay duration and patient readmission risk, combined with clustering analysis to group patients by key clinical features.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block C</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
+                            <details class="block-project">
+                                <summary>Project: <strong>Diabetes Patient Outcome Prediction</strong></summary>
+                                <p>ML system predicting hospital stay duration and patient readmission risk, combined with clustering analysis to group patients by key clinical features.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block C · 15 ECTS</p>
                             <h4>Deep Learning</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Automated Vehicle Damage Classifier</span></summary>
-                                    <p class="project-description">Image classifier that detects cracks and dents for automated car-damage assessment.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block D</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
+                            <details class="block-project">
+                                <summary>Project: <strong>Automated Vehicle Damage Classifier</strong></summary>
+                                <p>Image classifier that detects cracks and dents for automated car-damage assessment.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block D · 15 ECTS</p>
                             <h4>Data Science Lifecycle</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Digital Advisor — AI Stock Forecasting</span></summary>
-                                    <p class="project-description">AI-powered predictive system for real-time stock movement forecasts using LSTM models, backed by PostgreSQL and served through a FastAPI dashboard.</p>
-                                </details>
-                            </footer>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- Year 2 -->
-                <section class="year-content active" data-year="2" role="tabpanel">
-                    <header class="year-header">
-                        <h3>Specialisation Year <span class="year-badge">2025-2026</span></h3>
-                    </header>
-                    <div class="blocks-grid">
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block A</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
-                            <h4>Natural Language Processing</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Hungarian Video Emotion Pipeline</span></summary>
-                                    <p class="project-description">Hungarian videos through speech-to-text and translation (OPUS-MT) into 7-class emotion classification, with RoBERTa embeddings fed into an LSTM.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block B</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
-                            <h4>Computer Vision &amp; Robotics</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">NPEC Autonomous Plant Phenotyping</span></summary>
-                                    <p class="project-description">Individual project: root segmentation and robot control for NPEC. See <a href="#projects">Featured Projects</a>.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block C</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
-                            <h4>Research Methodology</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Context-Aware Translation for Emotion Classification</span></summary>
-                                    <p class="project-description">Study on whether document-level context helps machine translation keep the emotion of the source text. It set the direction for my graduation research.</p>
-                                </details>
-                            </footer>
-                        </article>
-                        <article class="block-card">
-                            <header class="block-header">
-                                <span class="block-label">Block D</span>
-                                <span class="block-credits">15 ECTS</span>
-                            </header>
-                            <h4>Deploying ML Solutions</h4>
-                            <footer class="block-project">
-                                <details class="project-details">
-                                    <summary><span class="project-label">Project:</span> <span class="project-name">Root Phenotyping ML Platform</span></summary>
-                                    <p class="project-description">Team project: the NPEC root model as a deployable platform. See <a href="#projects">Featured Projects</a>.</p>
-                                </details>
-                            </footer>
-                        </article>
-                    </div>
-                </section>
-
-                <!-- Year 3 -->
-                <section class="year-content" data-year="3" role="tabpanel">
-                    <header class="year-header">
-                        <h3>Professional Year <span class="year-badge">2026-2027</span></h3>
-                    </header>
-                    <div class="blocks-grid wide">
-                        <article class="block-card semester">
-                            <header class="block-header">
-                                <span class="block-label">Semester 5</span>
-                                <span class="block-credits">30 ECTS</span>
-                            </header>
-                            <h4>Internship · Valeo eAutomotive Hungary Kft.</h4>
-                            <p class="block-description">Data &amp; AI Engineer intern. Details are under NDA. See <a href="#industry">Industry Experience</a>.</p>
-                        </article>
-                        <article class="block-card semester">
-                            <header class="block-header">
-                                <span class="block-label">Semester 6</span>
-                                <span class="block-credits">30 ECTS</span>
-                            </header>
-                            <h4>Graduation Research</h4>
-                            <p class="block-description" data-cv="research">Context and gender in Hungarian–English machine translation: I am building a contrastive test suite to measure whether MT models and LLMs use context to translate the genderless <i lang="hu">ő</i> as <em>he</em> or <em>she</em>.</p>
-                        </article>
-                    </div>
-                </section>
-            </section>
-        </div>
-    </section>
-
-    <!-- Connect Section — brief CTA to contact page -->
-    <section id="connect" class="section">
-        <div class="container">
-            <section class="content-section connect-section">
-                <h2 class="section-title">Let's Connect</h2>
-                <p class="connect-intro" data-cv="availability">I am looking for hands-on roles: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work.</p>
-                
-                <div class="connect-grid">
-                    <a href="https://linkedin.com/in/vince-nemeth/" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <span class="contact-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-linkedin"/></svg>
-                        </span>
-                        <span class="contact-label">LinkedIn</span>
-                        <span class="contact-value">Connect with me</span>
-                    </a>
-                    <a href="https://github.com/N0tN3o" target="_blank" rel="noopener noreferrer" class="contact-card">
-                        <span class="contact-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-github"/></svg>
-                        </span>
-                        <span class="contact-label">GitHub</span>
-                        <span class="contact-value">View my code</span>
-                    </a>
-                    <a href="./contact.html" class="contact-card contact-card-cta">
-                        <span class="contact-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-paper-plane"/></svg>
-                        </span>
-                        <span class="contact-label">Inquiry</span>
-                        <span class="contact-value">Send me a message</span>
-                    </a>
+                            <details class="block-project">
+                                <summary>Project: <strong>Digital Advisor — AI Stock Forecasting</strong></summary>
+                                <p>AI-powered predictive system for real-time stock movement forecasts using LSTM models, backed by PostgreSQL and served through a FastAPI dashboard.</p>
+                            </details>
+                        </li>
+                    </ul>
                 </div>
-                <p class="connect-cv-link">
-                    You can also <a href="docs/VinceNemeth_CV.pdf" download>download my CV</a>.
-                </p>
+
+                <div class="year" id="year-2" role="tabpanel" aria-labelledby="tab-year-2">
+                    <p class="year-title">Year 2 · 2025–26</p>
+                    <ul class="blocks">
+                        <li class="block">
+                            <p class="block-label">Block A · 15 ECTS</p>
+                            <h4>Natural Language Processing</h4>
+                            <details class="block-project">
+                                <summary>Project: <strong>Hungarian Video Emotion Pipeline</strong></summary>
+                                <p>Hungarian videos through speech-to-text and translation (OPUS-MT) into 7-class emotion classification, with RoBERTa embeddings fed into an LSTM.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block B · 15 ECTS</p>
+                            <h4>Computer Vision &amp; Robotics</h4>
+                            <details class="block-project">
+                                <summary>Project: <strong>NPEC Autonomous Plant Phenotyping</strong></summary>
+                                <p>Individual project: root segmentation and robot control for NPEC. See <a href="#projects">Client projects</a>.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block C · 15 ECTS</p>
+                            <h4>Research Methodology</h4>
+                            <details class="block-project">
+                                <summary>Project: <strong>Context-Aware Translation for Emotion Classification</strong></summary>
+                                <p>Study on whether document-level context helps machine translation keep the emotion of the source text. It set the direction for my graduation research.</p>
+                            </details>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Block D · 15 ECTS</p>
+                            <h4>Deploying ML Solutions</h4>
+                            <details class="block-project">
+                                <summary>Project: <strong>Root Phenotyping ML Platform</strong></summary>
+                                <p>Team project: the NPEC root model as a deployable platform. See <a href="#projects">Client projects</a>.</p>
+                            </details>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="year" id="year-3" role="tabpanel" aria-labelledby="tab-year-3">
+                    <p class="year-title">Year 3 · 2026–27</p>
+                    <ul class="blocks">
+                        <li class="block">
+                            <p class="block-label">Semester 5 · 30 ECTS</p>
+                            <h4>Internship · Valeo eAutomotive Hungary Kft.</h4>
+                            <p class="block-desc">Data &amp; AI Engineer intern. Details are under NDA. See <a href="#experience">Experience</a>.</p>
+                        </li>
+                        <li class="block">
+                            <p class="block-label">Semester 6 · 30 ECTS</p>
+                            <h4>Graduation Research</h4>
+                            <p class="block-desc" data-cv="research">Context and gender in Hungarian–English machine translation: I am building a contrastive test suite to measure whether MT models and LLMs use context to translate the genderless <i lang="hu">ő</i> as <em>he</em> or <em>she</em>.</p>
+                        </li>
+                    </ul>
+                </div>
             </section>
-        </div>
-    </section>
-    </main>
 
-    <!-- Back to top -->
-    <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
-        <svg class="icon"><use href="./images/icons.svg#icon-arrow-left"/></svg>
-    </a>
+            <section id="contact" class="contact" aria-labelledby="contact-title">
+                <h2 class="section-label" id="contact-title">Contact</h2>
+                <p class="contact-lead" data-cv="availability">I am looking for hands-on roles: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="./contact.html">Send me a message</a>
+                    <a class="btn" href="docs/VinceNemeth_CV.pdf" download>Download CV<span class="visually-hidden"> (PDF)</span></a>
+                </div>
+            </section>
+        </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p><small>&copy; <span id="footerYear"></span> Vince Németh</small></p>
-        </div>
-    </footer>
-    
+        <footer class="site-footer">
+            <p>&copy; <span id="footerYear">2026</span> Vince Németh</p>
+        </footer>
+    </div>
+
     <script src="./src/js/shared.js" defer></script>
     <script src="./src/js/script.js" defer></script>
 </body>

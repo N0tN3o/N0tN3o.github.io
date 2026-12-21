@@ -1,112 +1,100 @@
+// ==============================================
+// INDEX PAGE: year tabs and the current-section marker in the navigation.
+// Needs shared.js (initMobileMenu, initFooterYear).
+// ==============================================
+
 document.addEventListener('DOMContentLoaded', () => {
-    // ==============================================
-    // SHARED INITIALISERS
-    // ==============================================
-    initMobileNav();
-    initBackToTop();
+    initMobileMenu();
     initFooterYear();
+    initYearTabs();
+    initSectionMarker();
+});
 
-    // ==============================================
-    // ELEMENT REFERENCES
-    // ==============================================
-    const progressBar = document.getElementById('progressBar');
-    const yearTabs = document.querySelectorAll('.year-tab');
-    const yearContents = document.querySelectorAll('.year-content');
+/**
+ * Year tabs in Education, as in the WAI-ARIA tabs pattern: click or arrow keys
+ * (Left, Right, Home, End) select a tab, and only the selected tab is in the
+ * tab order. Without JavaScript, CSS hides the tab list and every year shows.
+ */
+function initYearTabs() {
+    const tablist = document.querySelector('[role="tablist"]');
+    if (!tablist) return;
 
-    // In-page links use native anchors: CSS scroll-behavior gives smooth
-    // scrolling (off for reduced motion), and the browser moves focus and
-    // updates the URL hash.
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panelOf = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
 
-    // ==============================================
-    // SCROLL PROGRESS BAR
-    // ==============================================
-    if (progressBar) {
-        window.addEventListener('scroll', () => {
-            const scrollTop = document.documentElement.scrollTop;
-            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            progressBar.style.width = (scrollTop / scrollHeight) * 100 + '%';
+    function select(tab, moveFocus) {
+        tabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', String(selected));
+            t.tabIndex = selected ? 0 : -1;
+            const panel = panelOf(t);
+            if (panel) panel.hidden = !selected;
         });
+        if (moveFocus) tab.focus();
     }
 
-    // ==============================================
-    // ACADEMIC YEAR TABS
-    // ==============================================
-    yearTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const year = tab.getAttribute('data-year');
-            yearTabs.forEach(t => {
-                t.classList.toggle('active', t === tab);
-                t.setAttribute('aria-selected', t === tab);
-            });
-            yearContents.forEach(content => {
-                content.classList.toggle('active', content.getAttribute('data-year') === year);
-            });
-        });
+    tabs.forEach((tab) => tab.addEventListener('click', () => select(tab, false)));
+
+    tablist.addEventListener('keydown', (event) => {
+        const index = tabs.indexOf(document.activeElement);
+        if (index < 0) return;
+        const last = tabs.length - 1;
+        const target = {
+            ArrowRight: tabs[index === last ? 0 : index + 1],
+            ArrowLeft: tabs[index === 0 ? last : index - 1],
+            Home: tabs[0],
+            End: tabs[last]
+        }[event.key];
+        if (!target) return;
+        event.preventDefault();
+        select(target, true);
     });
 
-    // ==============================================
-    // STICKY YEAR TABS (dynamic top offset)
-    // Activates on screens <= 768px only
-    // ==============================================
-    const yearTabsEl = document.querySelector('.year-tabs');
+    select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0], false);
+}
 
-    function updateStickyTabs() {
-        if (!yearTabsEl) return;
+/**
+ * Marks the section in view with aria-current="true" in the sidebar and the
+ * mobile menu. The current section is the last one whose top has passed 30%
+ * of the viewport height; at the bottom of the page, it is the last section.
+ */
+function initSectionMarker() {
+    const links = Array.from(document.querySelectorAll('.side-nav a[href^="#"], .mobile-menu a[href^="#"]'));
+    const ids = [...new Set(links.map((a) => a.hash.slice(1)))];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return;
 
-        if (window.innerWidth <= 768) {
-            const nav = document.getElementById('navbar');
-            const navHeight = nav ? nav.offsetHeight : 56;
-            document.documentElement.style.setProperty('--nav-height', navHeight + 'px');
-            yearTabsEl.classList.add('sticky');
+    let current = null;
+    let queued = false;
+
+    function update() {
+        queued = false;
+        const line = window.innerHeight * 0.3;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        let active = sections[0];
+        if (atBottom) {
+            active = sections[sections.length - 1];
         } else {
-            yearTabsEl.classList.remove('sticky');
-        }
-    }
-
-    updateStickyTabs();
-    window.addEventListener('resize', updateStickyTabs);
-
-    // ==============================================
-    // SECTION FADE-IN ON SCROLL
-    // ==============================================
-    const revealSections = document.querySelectorAll('.section');
-
-    if ('IntersectionObserver' in window) {
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+            sections.forEach((section) => {
+                if (section.getBoundingClientRect().top <= line) active = section;
             });
-        }, { threshold: 0.1 });
-
-        revealSections.forEach(section => fadeObserver.observe(section));
-    } else {
-        revealSections.forEach(section => section.classList.add('visible'));
+        }
+        if (active.id === current) return;
+        current = active.id;
+        links.forEach((a) => {
+            if (a.hash === `#${current}`) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+        });
     }
 
-    // ==============================================
-    // ACTIVE NAV LINK HIGHLIGHTING
-    // ==============================================
-    const sections = document.querySelectorAll('.section');
-    const navLinkItems = document.querySelectorAll('.nav-links a[href^="#"]');
-
-    const highlightNavOnScroll = () => {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (window.scrollY >= sectionTop - 200) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinkItems.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
+    const schedule = () => {
+        if (!queued) {
+            queued = true;
+            requestAnimationFrame(update);
+        }
     };
 
-    window.addEventListener('scroll', highlightNavOnScroll);
-});
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+}

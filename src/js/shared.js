@@ -1,54 +1,55 @@
 // ==============================================
 // SHARED UTILITIES
-// Common functionality used across multiple pages.
-// Load before page-specific scripts.
+// Common functionality used across pages. Load with defer, before the
+// page script, which calls these functions.
 // ==============================================
 
 /**
- * Mobile navigation with focus trap and outside-click close.
+ * Mobile menu (below 1024px): a disclosure button that shows the section links.
+ * Escape, a click outside, a link click, or focus leaving the menu closes it.
  */
-function initMobileNav() {
-    const hamburger = document.getElementById('hamburgerBtn');
-    const navLinks = document.getElementById('navLinks');
-    if (!hamburger || !navLinks) return;
+function initMobileMenu() {
+    const button = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (!button || !menu) return;
 
-    const mainContent = document.getElementById('main-content');
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
 
-    function closeMenu() {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-        document.body.classList.remove('menu-open');
-        if (mainContent) mainContent.inert = false;
+    function setOpen(open) {
+        button.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
     }
 
-    hamburger.addEventListener('click', () => {
-        const isActive = hamburger.classList.toggle('active');
-        navLinks.classList.toggle('active');
-        document.body.classList.toggle('menu-open', isActive);
-        if (mainContent) mainContent.inert = isActive;
+    button.addEventListener('click', () => setOpen(!isOpen()));
+
+    menu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setOpen(false);
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('click', (e) => {
-        if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-            closeMenu();
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            button.focus();
         }
     });
-}
 
-/**
- * Back-to-top button visibility on scroll.
- */
-function initBackToTop() {
-    const backToTop = document.getElementById('backToTop');
-    if (!backToTop) return;
-
-    window.addEventListener('scroll', () => {
-        backToTop.classList.toggle('visible', window.scrollY > 400);
+    document.addEventListener('click', (event) => {
+        if (isOpen() && !menu.contains(event.target) && !button.contains(event.target)) setOpen(false);
     });
+
+    menu.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget;
+        if (next && !menu.contains(next) && next !== button) setOpen(false);
+    });
+
+    // The menu exists only in the narrow layout: close it when the window widens.
+    // Safari before 14 has only the older addListener().
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onWiden = (event) => {
+        if (event.matches) setOpen(false);
+    };
+    if (desktop.addEventListener) desktop.addEventListener('change', onWiden);
+    else if (desktop.addListener) desktop.addListener(onWiden);
 }
 
 /**
