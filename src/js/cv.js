@@ -337,7 +337,7 @@
 
     function renderProject(project) {
         const sub = [project.client, project.kind].filter(Boolean).join(' · ');
-        const subLine = el('p', 'cv-entry-sub', sub);
+        const subLine = sub || project.link ? el('p', 'cv-entry-sub', sub) : null;
         if (project.link) subLine.append(sub ? ' · ' : '', link(project.link));
 
         const stages = project.stages.map((stage) => el('div', 'cv-stage',
@@ -392,7 +392,7 @@
 
         return el('div', null,
             renderHeader(d, contact),
-            section('Profile', el('p', null, d.summary), el('p', null, d.availability)),
+            section('Summary', el('p', null, `${d.summary} ${d.availability}`)),
             section('Experience', ...d.jobs.map(renderJob)),
             section('Education', education),
             section('Projects', ...d.projectGroups.map((group) => el('div', 'cv-group',
