@@ -1268,25 +1268,6 @@ nav {
     line-height: 1.6;
 }
 
-.timeline-projects {
-    margin-top: 1rem;
-    list-style: none;
-}
-
-.mini-project {
-    background: var(--bg-body);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--primary);
-    padding: 0.75rem 1rem;
-    border-radius: 0 6px 6px 0;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
-}
-
-.mini-project strong {
-    color: var(--text-main);
-}
 
 /* ==============================================
    PERSONAL PROJECTS
