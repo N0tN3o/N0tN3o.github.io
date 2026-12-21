@@ -84,9 +84,9 @@
         <div class="container">
             <div class="hero-content">
                 <p class="hero-greeting">Hello, I'm</p>
-                <h1 class="hero-name">Vince Németh</h1>
-                <p class="hero-title">ML / AI Engineer · BSc Applied Data Science &amp; AI student</p>
-                <p class="hero-description">
+                <h1 class="hero-name" data-cv="name">Vince Németh</h1>
+                <p class="hero-title" data-cv="title">ML / AI Engineer · BSc Applied Data Science &amp; AI student</p>
+                <p class="hero-description" data-cv="summary">
                     I build machine learning systems end to end: the data pipelines, the models, and the infrastructure that runs them. Recent work includes a RAG assistant for engineering manuals, a root-segmentation model taken from robot control to a cloud-deployable platform, and an eye-tracking art installation that went on tour.
                 </p>
                 <div class="hero-cta">
@@ -99,7 +99,7 @@
                         Contact me
                     </a>
                 </div>
-                <ul class="hero-links">
+                <ul class="hero-links" data-cv="links">
                     <li>
                         <a href="https://github.com/N0tN3o" target="_blank" rel="noopener noreferrer">
                             <svg class="icon" aria-hidden="true"><use href="./images/icons.svg#icon-github"/></svg>
@@ -141,14 +141,14 @@
                             <svg class="icon"><use href="./images/icons.svg#icon-globe"/></svg>
                         </div>
                         <h3>Languages</h3>
-                        <p>English (Fluent, Cambridge C1) · Hungarian (Native) · French (Intermediate)</p>
+                        <p data-cv="languages">English (Fluent, Cambridge C1) · Hungarian (Native) · French (Intermediate)</p>
                     </article>
                     <article class="about-item">
                         <div class="about-icon">
                             <svg class="icon"><use href="./images/icons.svg#icon-wrench"/></svg>
                         </div>
                         <h3>Interests</h3>
-                        <p>Homelabs (TrueNAS/Docker) · Game Dev (Godot) · Open Source Tools</p>
+                        <p data-cv="interests">Homelabs (TrueNAS/Docker) · Game Dev (Godot) · Open Source Tools</p>
                     </article>
                 </div>
             </section>
@@ -162,7 +162,7 @@
                 <h2 class="section-title">Featured Projects</h2>
                 <p class="section-subtitle">Industry-client projects delivered through Breda University of Applied Sciences</p>
                 
-                <div class="featured-projects-grid">
+                <div class="featured-projects-grid" data-cv="client-projects">
                     <article class="challenge-card wide">
                         <h3>NPEC Root Phenotyping: from Robot to Platform</h3>
                         <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre (NPEC)</p>
@@ -253,7 +253,7 @@
             <section class="content-section">
                 <h2 class="section-title">Personal Projects</h2>
                 <p class="section-subtitle">Solo projects outside university and work</p>
-                <div class="personal-projects-grid">
+                <div class="personal-projects-grid" data-cv="personal-projects">
                     <article class="challenge-card">
                         <h3>MNIST 3D: Watch a CNN Decide</h3>
                         <p class="challenge-meta">Solo project · 2026</p>
@@ -330,7 +330,7 @@
             <section class="content-section">
                 <h2 class="section-title">Industry Experience</h2>
                 
-                <div class="experience-timeline">
+                <div class="experience-timeline" data-cv="experience">
                     <article class="timeline-item">
                         <div class="timeline-marker"></div>
                         <div class="timeline-content">
@@ -388,7 +388,7 @@
         <div class="container">
             <section class="content-section">
                 <h2 class="section-title">Technical Stack</h2>
-                <div class="skills-grid">
+                <div class="skills-grid" data-cv="skills">
                     <div class="skill-category">
                         <h3>Languages &amp; Backend</h3>
                         <ul class="skill-tags">
@@ -468,7 +468,7 @@
         <div class="container">
             <section class="content-section">
                 <h2 class="section-title">Academic Journey</h2>
-                <p class="section-subtitle">BSc Applied Data Science &amp; AI at Breda University of Applied Sciences · Graduating 2027</p>
+                <p class="section-subtitle"><span data-cv="degree">BSc Applied Data Science &amp; AI</span> at <span data-cv="school">Breda University of Applied Sciences</span> · Graduating <span data-cv="graduation">2027</span></p>
                 
                 <div class="year-tabs" role="tablist">
                     <button class="year-tab" data-year="1" role="tab" aria-selected="false">Year 1</button>
@@ -672,7 +672,7 @@
                                 <span class="block-credits">30 ECTS</span>
                             </header>
                             <h4>Graduation Research</h4>
-                            <p class="block-description">Context and gender in Hungarian–English machine translation. The Hungarian pronoun <i lang="hu">ő</i> carries no gender, so a system that translates sentence by sentence must guess <em>he</em> or <em>she</em>. I am building a validated contrastive test suite to measure how well MT models and LLMs use the preceding context, and whether standard metrics such as COMET register the difference.</p>
+                            <p class="block-description" data-cv="research">Context and gender in Hungarian–English machine translation. The Hungarian pronoun <i lang="hu">ő</i> carries no gender, so a system that translates sentence by sentence must guess <em>he</em> or <em>she</em>. I am building a validated contrastive test suite to measure how well MT models and LLMs use the preceding context, and whether standard metrics such as COMET register the difference.</p>
                         </article>
                     </div>
                 </section>
@@ -685,7 +685,7 @@
         <div class="container">
             <section class="content-section connect-section">
                 <h2 class="section-title">Let's Connect</h2>
-                <p class="connect-intro">I am looking for roles where I do the building: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work. EU citizen.</p>
+                <p class="connect-intro" data-cv="availability">I am looking for roles where I do the building: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work. EU citizen.</p>
                 
                 <div class="connect-grid">
                     <a href="https://linkedin.com/in/vince-nemeth/" target="_blank" rel="noopener noreferrer" class="contact-card">
