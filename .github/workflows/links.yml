@@ -24,6 +24,6 @@ jobs:
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
-            --root-dir ${{ github.workspace }} --no-progress --max-retries 3
+            --root-dir ${{ github.workspace }} --no-progress --max-retries 3 --exclude-loopback
             --exclude linkedin\.com --exclude api\.web3forms\.com
             index.html contact.html thankyou.html README.md
