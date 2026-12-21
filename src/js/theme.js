@@ -45,7 +45,7 @@
             var value = localStorage.getItem(STORAGE_KEY);
             if (value && LEGACY[value]) value = LEGACY[value];
             return Object.prototype.hasOwnProperty.call(THEMES, value) ? value : null;
-        } catch (err) {
+        } catch {
             return null; // Storage is blocked: follow the system settings.
         }
     }
@@ -53,7 +53,7 @@
     function saveTheme(id) {
         try {
             localStorage.setItem(STORAGE_KEY, id);
-        } catch (err) {
+        } catch {
             // Storage is blocked: the choice applies to this page view only.
         }
     }

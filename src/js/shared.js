@@ -1,7 +1,6 @@
 // ==============================================
-// SHARED UTILITIES
-// Common functionality used across pages. Load with defer, before the
-// page script, which calls these functions.
+// EVERY PAGE WITH A FOOTER: mobile menu, footer year, service worker.
+// Load it with defer. It starts by itself.
 // ==============================================
 
 /**
@@ -60,16 +59,18 @@ function initFooterYear() {
     if (footerYear) footerYear.textContent = new Date().getFullYear();
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    initMobileMenu();
+    initFooterYear();
+});
+
 /**
- * Service Worker registration.
+ * Service worker: offline support (see sw.js).
  */
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', async () => {
-        try {
-            const reg = await navigator.serviceWorker.register('./sw.js');
-            console.log('SW registered:', reg.scope);
-        } catch (err) {
-            console.warn('SW registration failed:', err);
-        }
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+            console.warn('Service worker registration failed:', err);
+        });
     });
 }

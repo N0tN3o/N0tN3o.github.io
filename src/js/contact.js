@@ -1,11 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ==============================================
-    // SHARED INITIALISERS
-    // ==============================================
-    initMobileMenu();
-    initFooterYear();
-
-    // ==============================================
     // DYNAMIC EMAIL SUBJECT
     // ==============================================
     const subjectSelect = document.getElementById('page-subject');

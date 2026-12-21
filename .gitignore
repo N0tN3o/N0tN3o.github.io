@@ -7,3 +7,8 @@ private/
 
 # Python bytecode
 __pycache__/
+
+# Development tools
+node_modules/
+test-results/
+.lighthouseci/
