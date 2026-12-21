@@ -18,11 +18,14 @@ Usage:
                                               private CV if its contact file
                                               exists.
     python scripts/build_cv.py --public-only  Build only the public CV.
+    python scripts/build_cv.py --check        Check that the public CV has the
+                                              same text as the site. Build
+                                              nothing. CI runs this check.
     python scripts/build_cv.py --serve        Serve the site to preview
                                               cv.html in your browser.
 
 If the script cannot find Chrome or Edge, set CV_BROWSER to the browser path.
-The script needs only the Python standard library.
+The script needs only the Python standard library, and pypdfium2 for --check.
 """
 
 from __future__ import annotations
@@ -183,10 +186,43 @@ def build(browser: str, profile: str, url: str, out: Path, label: str,
     print(f"{label}: {out.relative_to(ROOT)} ({pages} pages)")
 
 
+def letters(text: str) -> str:
+    """Keep only letters and digits, because the PDF breaks lines and draws list dots."""
+    return re.sub(r"[\W_]+", "", text).casefold()
+
+
+def check(browser: str, profile: str, url: str) -> None:
+    """Stop if docs/VinceNemeth_CV.pdf does not have the text of the current site.
+
+    The check compares text, not layout, so it gives the same result on a
+    computer without the Segoe UI font.
+    """
+    import pypdfium2
+
+    dom = run_browser(browser, profile, "--dump-dom", url).stdout
+    check_dom(dom, "Public CV")
+    main_part = re.search(r"<main[^>]*>(.*)</main>", dom, re.S).group(1)
+    site_text = html.unescape(re.sub(r"<footer.*?</footer>|<[^>]+>", " ", main_part, flags=re.S))
+
+    pdf = pypdfium2.PdfDocument(PUBLIC_PDF)
+    pdf_text = " ".join(pdf[i].get_textpage().get_text_range() for i in range(len(pdf)))
+    pdf.close()
+    # The page footer holds the build date, so it differs from day to day.
+    pdf_text = re.sub(r"Built from \S+ \W Updated \w+ \d{4}\s+\d+ / \d+", " ", pdf_text)
+
+    site, printed = letters(site_text), letters(pdf_text)
+    if site != printed:
+        at = next((i for i, (a, b) in enumerate(zip(site, printed)) if a != b), min(len(site), len(printed)))
+        sys.exit("Public CV: the PDF does not match the site. Run: python scripts/build_cv.py\n"
+                 f"  Site: ...{site[max(0, at - 20):at + 40]}\n  PDF:  ...{printed[max(0, at - 20):at + 40]}")
+    print("Public CV: the PDF matches the site.")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the CV PDFs from the site content.")
     parser.add_argument("--serve", action="store_true", help="serve the site to preview cv.html")
     parser.add_argument("--public-only", action="store_true", help="build only the public CV")
+    parser.add_argument("--check", action="store_true", help="check that the public CV matches the site")
     args = parser.parse_args()
 
     server = start_server()
@@ -205,6 +241,9 @@ def main() -> int:
         browser = find_browser()
         contact = load_private_contact()
         with tempfile.TemporaryDirectory(prefix="cv-browser-", ignore_cleanup_errors=True) as profile:
+            if args.check:
+                check(browser, profile, base + "cv.html")
+                return 0
             build(browser, profile, base + "cv.html", PUBLIC_PDF, "Public CV",
                   contact=contact, public=True)
             if contact and not args.public_only:
