@@ -87,7 +87,7 @@
                 <h1 class="hero-name" data-cv="name">Vince Németh</h1>
                 <p class="hero-title" data-cv="title">ML / AI Engineer · BSc Applied Data Science &amp; AI student</p>
                 <p class="hero-description" data-cv="summary">
-                    I build machine learning systems end to end: the data pipelines, the models, and the infrastructure that runs them. Recent work includes a RAG assistant for engineering manuals, a root-segmentation model taken from robot control to a cloud-deployable platform, and an eye-tracking art installation that went on tour.
+                    I build machine learning systems end to end: the data pipelines, the models, and the infrastructure that runs them.
                 </p>
                 <div class="hero-cta">
                     <a href="docs/VinceNemeth_CV.pdf" class="cta-button primary" download>
@@ -123,19 +123,10 @@
             <section class="content-section">
                 <h2 class="section-title">About Me</h2>
                 <p class="about-description">
-                    I am an Applied Data Science & AI student at Breda University of Applied Sciences, graduating in 2027, and currently a Data & AI Engineer intern at Valeo eAutomotive Hungary Kft.
-                    <br><br>
-                    I work on every layer of an ML system: the <strong>models</strong>, the <strong>data pipelines and databases</strong> behind them, and the <strong>deployment</strong>, from Docker and Azure ML to edge hardware such as the Jetson Nano. At home, I run my own <strong>self-hosted infrastructure</strong>.
+                    I study Applied Data Science &amp; AI at Breda University of Applied Sciences (graduating 2027) and work as a Data &amp; AI Engineer intern at Valeo eAutomotive Hungary Kft. I work on every layer of an ML system: the <strong>models</strong>, the <strong>data pipelines and databases</strong>, and the <strong>deployment</strong>, from Azure ML to a Jetson Nano.
                 </p>
-                
+
                 <div class="about-grid">
-                    <article class="about-item">
-                        <div class="about-icon">
-                            <svg class="icon"><use href="./images/icons.svg#icon-laptop-code"/></svg>
-                        </div>
-                        <h3>Experience</h3>
-                        <p>Data &amp; AI Engineer Intern (Valeo eAutomotive Hungary Kft.) · Junior Dev (Valeo) · SQA Assistant (Valeo) · Freelance Engineer</p>
-                    </article>
                     <article class="about-item">
                         <div class="about-icon">
                             <svg class="icon"><use href="./images/icons.svg#icon-globe"/></svg>
@@ -160,7 +151,7 @@
         <div class="container">
             <section class="content-section">
                 <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">Industry-client projects delivered through Breda University of Applied Sciences</p>
+                <p class="section-subtitle">Client projects through Breda University of Applied Sciences</p>
                 
                 <div class="featured-projects-grid" data-cv="client-projects">
                     <article class="challenge-card wide">
@@ -168,24 +159,24 @@
                         <p class="challenge-client">Netherlands Plant Eco-phenotyping Centre (NPEC)</p>
                         <p class="challenge-meta">Two study-block projects · 2025–26</p>
                         <p class="challenge-description">
-                            Automated root phenotyping for NPEC's Hades robotic system, built in two university projects: first the vision model and the robot control, then a deployable platform around the model.
+                            Automated root phenotyping for NPEC's Hades robot, built in two university projects.
                         </p>
                         <div class="challenge-stages">
                             <div class="challenge-stage">
                                 <h4>Part 1 · Individual project</h4>
                                 <dl class="challenge-facts">
                                     <dt>My role</dt>
-                                    <dd>I built all of it: a Deep ResUNet that segments Arabidopsis roots, root-length measurement and root-tip detection, and PID and reinforcement-learning controllers that move the Opentrons OT-2 robot to each root tip for inoculation.</dd>
+                                    <dd>I built all of it: a Deep ResUNet that segments the roots, root-length and root-tip detection, and PID and reinforcement-learning control that moves the Opentrons OT-2 robot to each root tip.</dd>
                                 </dl>
                             </div>
                             <div class="challenge-stage">
                                 <h4>Part 2 · Team of 5</h4>
-                                <p>We turned the model into a deployable product: an authenticated web app and a FastAPI backend that run on Docker Compose, on-premise with Portainer, or on Azure ML.</p>
+                                <p>We turned the model into a web app and API that run on Docker, on-premise or on Azure ML.</p>
                                 <dl class="challenge-facts">
                                     <dt>My role</dt>
-                                    <dd>I owned the PostgreSQL database (schema, setup, Alembic migrations) and built the lineage tracker. It logs models, datasets, new versions, predictions and errors, so you can trace any result or failure back to its root cause: the exact model, dataset and commit behind it. I also wrote the functions that upload incoming data to Azure and create and read datasets from it, helped build and upload the training datasets, and helped Dockerise the on-premise deployment.</dd>
+                                    <dd>I owned the PostgreSQL database and built the lineage tracker, which traces any result or error back to the model, dataset and commit behind it. I also wrote the Azure data functions and helped with the datasets and the on-premise Docker deployment.</dd>
                                     <dt>Result</dt>
-                                    <dd>A production-style deployment. NPEC staff tried it at the final university demo.</dd>
+                                    <dd>A production-style deployment that NPEC staff tried at the final demo.</dd>
                                 </dl>
                             </div>
                         </div>
@@ -204,13 +195,13 @@
                     <article class="challenge-card">
                         <h3>Tobroco Engineering Assistant</h3>
                         <p class="challenge-client">Tobroco-Giant</p>
-                        <p class="challenge-meta">Two-week client challenge between study blocks · 2025–26</p>
+                        <p class="challenge-meta">Two-week client challenge · 2025–26</p>
                         <p class="challenge-description">
-                            A RAG assistant for engineering manuals: semantic search across the documentation, answers grounded in the source text, and assisted authoring of new manual content.
+                            A RAG assistant that searches engineering manuals, answers from the source text, and helps write new content.
                         </p>
                         <dl class="challenge-facts">
                             <dt>My role</dt>
-                            <dd>I built the whole system: document ingestion, embeddings and the ChromaDB vector store, retrieval and context injection, the database, the FastAPI backend, a file watcher that indexes new documents as they arrive, and the frontend.</dd>
+                            <dd>I built the whole system: ingestion, embeddings and the ChromaDB store, retrieval, the database, the FastAPI backend, a file watcher for new documents, and the frontend.</dd>
                             <dt>Result</dt>
                             <dd>Demoed to Tobroco-Giant, who asked to continue the development.</dd>
                         </dl>
@@ -226,15 +217,15 @@
                     <article class="challenge-card">
                         <h3>Latent Space: Through the Eyes of the Algorithm</h3>
                         <p class="challenge-client">studio KASBOEK</p>
-                        <p class="challenge-meta">Client challenge between study blocks · 2025–26</p>
+                        <p class="challenge-meta">Client challenge · 2025–26</p>
                         <p class="challenge-description">
-                            Interactive art installation that turns a visitor's gaze into AI-interpreted artwork. It tracks the eyes, draws their movement as abstract strokes, classifies the drawing with ResNet50, and has an LLM write a psychoanalytical reading, printed as a thermal-print keepsake.
+                            An art installation that tracks a visitor's gaze, turns it into a drawing, classifies it with ResNet50, and prints an LLM-written reading as a keepsake.
                         </p>
                         <dl class="challenge-facts">
                             <dt>My role</dt>
-                            <dd>Planned as a two-week challenge, it took me over a month. About twelve students started; I was one of the three who finished it. I worked on every part: iris tracking with MediaPipe, drawing from the tracked gaze, processing the drawings, the networking between the Jetson Nano, the Raspberry Pi 4 print kiosk and the thermal printer, and the deployment on the Jetson Nano.</dd>
+                            <dd>About twelve students started; I was one of the three who finished. I worked on every part: iris tracking, gaze drawing, the networking between the Jetson Nano, the Pi 4 print kiosk and the printer, and the deployment.</dd>
                             <dt>Result</dt>
-                            <dd>studio KASBOEK exhibited the installation and took it on tour.</dd>
+                            <dd>studio KASBOEK exhibited it and took it on tour.</dd>
                         </dl>
                         <ul class="challenge-tech">
                             <li>Python</li>
@@ -256,13 +247,13 @@
                 <div class="personal-projects-grid" data-cv="personal-projects">
                     <article class="challenge-card">
                         <h3>MNIST 3D: Watch a CNN Decide</h3>
-                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-meta">2026</p>
                         <p class="challenge-description">
-                            A visitor draws a digit on a tablet, and a big screen shows a small CNN classify it in 3D, layer by layer, from the convolution filters to the final vote. It runs offline on one PC, pairs the tablet and the screen by QR code, and can record each run as a 1080p video.
+                            Draw a digit on a tablet and watch a CNN classify it in 3D on a big screen, layer by layer. It runs offline on one PC.
                         </p>
                         <dl class="challenge-facts">
                             <dt>Result</dt>
-                            <dd>Shown live with the VeszprémVibe community at <a href="https://aiejszakaja2026.com/" target="_blank" rel="noopener noreferrer"><span lang="hu">AIéjszakája</span><span class="visually-hidden"> (opens in a new tab)</span></a>, a public AI event at the University of Pannonia in Veszprém, November 2026.</dd>
+                            <dd>Shown live with the VeszprémVibe community at <a href="https://aiejszakaja2026.com/" target="_blank" rel="noopener noreferrer"><span lang="hu">AIéjszakája</span><span class="visually-hidden"> (opens in a new tab)</span></a> (University of Pannonia, Veszprém), November 2026.</dd>
                         </dl>
                         <ul class="challenge-tech">
                             <li>Python</li>
@@ -276,13 +267,13 @@
 
                     <article class="challenge-card">
                         <h3>n8n Workshop Spawner</h3>
-                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-meta">2026</p>
                         <p class="challenge-description">
-                            Gives each of up to 15 workshop participants an isolated, ready-to-use n8n instance in the browser, served from a single laptop, with no installation and no sign-up.
+                            Gives each of up to 15 workshop participants their own n8n instance in the browser, served from one laptop, with no installation.
                         </p>
                         <dl class="challenge-facts">
                             <dt>How it works</dt>
-                            <dd>A gateway routes each participant to a pre-warmed container and adds a task-and-hint panel to the n8n editor. The containers run hardened, with all Linux capabilities dropped and shell nodes disabled. An admin console lets the organiser manage every instance, workflows are exported automatically, and k6 load tests check the design targets.</dd>
+                            <dd>A gateway routes each participant to a hardened, pre-warmed container. An admin console manages every instance.</dd>
                             <dt>Status</dt>
                             <dd>Planned for an upcoming VeszprémVibe workshop.</dd>
                         </dl>
@@ -298,17 +289,15 @@
 
                     <article class="challenge-card">
                         <h3>World Cup 2026 Tipster</h3>
-                        <p class="challenge-meta">Solo project · 2026</p>
+                        <p class="challenge-meta">2026</p>
                         <p class="challenge-description">
                             Predicts World Cup 2026 scores for a family prediction pool, running on a Raspberry Pi 4.
                         </p>
                         <dl class="challenge-facts">
                             <dt>How it works</dt>
-                            <dd>A Poisson model, fitted on historical international results with recent form weighted most, refits after every result and simulates the rest of the tournament 10,000 times. It then picks the tip with the highest expected points under the pool's scoring rules, which is often not the most likely score. It runs as four Docker containers: PostgreSQL, a FastAPI API, an nginx dashboard and the predictor.</dd>
+                            <dd>A Poisson model simulates the tournament 10,000 times and picks the tip with the most expected points under the pool's rules, not just the likeliest score.</dd>
                             <dt>Result</dt>
-                            <dd>Finished in the top three of the family pool.</dd>
-                            <dt>Next</dt>
-                            <dd>Extending the model to other competitions beyond the World Cup.</dd>
+                            <dd>Top three in the family pool.</dd>
                         </dl>
                         <ul class="challenge-tech">
                             <li>Python</li>
@@ -338,7 +327,7 @@
                             <h3 class="timeline-title">Data &amp; AI Engineer Intern</h3>
                             <p class="timeline-org">Valeo eAutomotive Hungary Kft.</p>
                             <p class="timeline-description">
-                                Data and AI engineering on production data. I develop the ML models, the statistics and the data analysis end to end, with guidance from senior engineers. Project details are under NDA.
+                                I develop ML models, statistics and data analysis on production data, with guidance from senior engineers. Details are under NDA.
                             </p>
                         </div>
                     </article>
@@ -362,7 +351,7 @@
                             <h3 class="timeline-title">Junior Software Developer</h3>
                             <p class="timeline-org">Valeo</p>
                             <p class="timeline-description">
-                                Developed custom applications for engineering teams to improve testing and data analysis. Built tools to analyse large volumes of test data (1M+ records across 100+ product SKUs) with automated anomaly detection, trend analysis, visualisation, reporting, and documentation. Created a Cpk analysis app, used by 2 engineering teams, for process capability evaluation, replacing manual spreadsheet workflows for production-line evaluation. Also contributed to project feasibility assessment and digitisation strategy.
+                                Built tools that analyse test data (1M+ records, 100+ product SKUs) with automated anomaly detection and reporting. Created a Cpk analysis app that replaced manual spreadsheets for 2 engineering teams.
                             </p>
                         </div>
                     </article>
@@ -374,7 +363,7 @@
                             <h3 class="timeline-title">Supplier Quality Assurance Assistant</h3>
                             <p class="timeline-org">Valeo</p>
                             <p class="timeline-description">
-                                Supported 3 supplier audits and process data analysis. Gained insight into quality control logic used in industrial automation.
+                                Supported 3 supplier audits and process data analysis.
                             </p>
                         </div>
                     </article>
@@ -420,8 +409,8 @@
                             <li class="skill-tag">LLMs</li>
                             <li class="skill-tag">RAG Systems</li>
                             <li class="skill-tag">ChromaDB</li>
-                            <li class="skill-tag">Custom Embeddings</li>
-                            <li class="skill-tag">Sentiment / Emotion Classification</li>
+                            <li class="skill-tag">Embeddings</li>
+                            <li class="skill-tag">Emotion Classification</li>
                             <li class="skill-tag">Speech-to-Text</li>
                             <li class="skill-tag">Machine Translation</li>
                         </ul>
@@ -432,12 +421,10 @@
                             <li class="skill-tag">Azure ML</li>
                             <li class="skill-tag">MLflow</li>
                             <li class="skill-tag">Docker</li>
-                            <li class="skill-tag">Docker Compose</li>
                             <li class="skill-tag">Portainer</li>
                             <li class="skill-tag">CI/CD (GitHub Actions)</li>
                             <li class="skill-tag">Model Versioning &amp; Lineage</li>
                             <li class="skill-tag">Automated Retraining</li>
-                            <li class="skill-tag">Experiment Tracking</li>
                         </ul>
                     </div>
                     <div class="skill-category">
@@ -480,7 +467,6 @@
                 <section class="year-content" data-year="1" role="tabpanel">
                     <header class="year-header">
                         <h3>Foundation Year <span class="year-badge">2024-2025</span></h3>
-                        <p>Building core competencies in data science fundamentals, programming, and machine learning basics.</p>
                     </header>
                     <div class="blocks-grid">
                         <article class="block-card">
@@ -489,12 +475,6 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Introduction to Data Science</h4>
-                            <ul class="block-topics">
-                                <li>Introduction to AI &amp; Data Science</li>
-                                <li>Data Visualisation with Power BI</li>
-                                <li>Introduction to Programming in Python</li>
-                                <li>Mathematics Foundations</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">SDG Sustainable Mobility Dashboard</span></summary>
@@ -508,12 +488,6 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Machine Learning</h4>
-                            <ul class="block-topics">
-                                <li>Data Analysis with Python</li>
-                                <li>ML Algorithm Fundamentals</li>
-                                <li>Calculus &amp; Linear Algebra</li>
-                                <li>Introduction to SQL</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Diabetes Patient Outcome Prediction</span></summary>
@@ -527,16 +501,10 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Deep Learning</h4>
-                            <ul class="block-topics">
-                                <li>Introduction to Deep Learning</li>
-                                <li>Responsible &amp; Explainable AI</li>
-                                <li>Human-Centered AI Design</li>
-                                <li>Image Classification</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Automated Vehicle Damage Classifier</span></summary>
-                                    <p class="project-description">Deep learning image classifier for automated car damage assessment, detecting cracks and dents with potential to expand to scratches, broken glass, flat tyres, and lamp damage.</p>
+                                    <p class="project-description">Image classifier that detects cracks and dents for automated car-damage assessment.</p>
                                 </details>
                             </footer>
                         </article>
@@ -546,12 +514,6 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Data Science Lifecycle</h4>
-                            <ul class="block-topics">
-                                <li>Agile Project Management</li>
-                                <li>Time Series Analysis</li>
-                                <li>Data Engineering Pipelines</li>
-                                <li>Stakeholder Management</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Digital Advisor — AI Stock Forecasting</span></summary>
@@ -566,7 +528,6 @@
                 <section class="year-content active" data-year="2" role="tabpanel">
                     <header class="year-header">
                         <h3>Specialisation Year <span class="year-badge">2025-2026</span></h3>
-                        <p>Advanced techniques in NLP, computer vision, robotics, research methodology, and ML deployment.</p>
                     </header>
                     <div class="blocks-grid">
                         <article class="block-card">
@@ -575,17 +536,10 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Natural Language Processing</h4>
-                            <ul class="block-topics">
-                                <li>Speech-to-Text Systems</li>
-                                <li>Machine Translation</li>
-                                <li>Text Classification</li>
-                                <li>Transformer Models</li>
-                                <li>Prompt Engineering &amp; Fine-Tuning</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Hungarian Video Emotion Pipeline</span></summary>
-                                    <p class="project-description">End-to-end NLP pipeline processing Hungarian YouTube videos through audio extraction, speech-to-text (AssemblyAI), translation (Helsinki-NLP OPUS-MT), and 7-class emotion classification using RoBERTa embeddings fed into a trained LSTM classifier.</p>
+                                    <p class="project-description">Hungarian videos through speech-to-text and translation (OPUS-MT) into 7-class emotion classification, with RoBERTa embeddings fed into an LSTM.</p>
                                 </details>
                             </footer>
                         </article>
@@ -595,17 +549,10 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Computer Vision &amp; Robotics</h4>
-                            <ul class="block-topics">
-                                <li>Traditional Computer Vision</li>
-                                <li>Object Detection &amp; Segmentation</li>
-                                <li>PID &amp; RL Control Systems</li>
-                                <li>Opentrons OT-2 Robotics</li>
-                                <li>Reinforcement Learning</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">NPEC Autonomous Plant Phenotyping</span></summary>
-                                    <p class="project-description">Individual project for NPEC's Hades robotic system: Deep ResUNet root segmentation, root-length measurement, root-tip detection, and PID and reinforcement-learning control of the Opentrons OT-2. See <a href="#projects">Featured Projects</a>.</p>
+                                    <p class="project-description">Individual project: root segmentation and robot control for NPEC. See <a href="#projects">Featured Projects</a>.</p>
                                 </details>
                             </footer>
                         </article>
@@ -615,17 +562,10 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Research Methodology</h4>
-                            <ul class="block-topics">
-                                <li>Analytical &amp; Scientific Thinking</li>
-                                <li>Research Communication</li>
-                                <li>Methodological Rigour</li>
-                                <li>Technical Competence</li>
-                                <li>Collaboration &amp; Research Practice</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Context-Aware Translation for Emotion Classification</span></summary>
-                                    <p class="project-description">Quantitative study on whether document-level context helps machine translation keep the emotion of the source text, comparing three MT systems (Opus-MT, NLLB-200, Llama 3.1 70B) across four context window sizes. It set the direction for my graduation research.</p>
+                                    <p class="project-description">Study on whether document-level context helps machine translation keep the emotion of the source text. It set the direction for my graduation research.</p>
                                 </details>
                             </footer>
                         </article>
@@ -635,16 +575,10 @@
                                 <span class="block-credits">15 ECTS</span>
                             </header>
                             <h4>Deploying ML Solutions</h4>
-                            <ul class="block-topics">
-                                <li>Advanced Programming</li>
-                                <li>MLOps Frameworks</li>
-                                <li>MLOps Tools</li>
-                                <li>Cloud Computing</li>
-                            </ul>
                             <footer class="block-project">
                                 <details class="project-details">
                                     <summary><span class="project-label">Project:</span> <span class="project-name">Root Phenotyping ML Platform</span></summary>
-                                    <p class="project-description">Team project (5 people) that turned the NPEC root model into a deployable platform for Docker Compose, Portainer and Azure ML. I owned the PostgreSQL database and built the lineage tracker. See <a href="#projects">Featured Projects</a>.</p>
+                                    <p class="project-description">Team project: the NPEC root model as a deployable platform. See <a href="#projects">Featured Projects</a>.</p>
                                 </details>
                             </footer>
                         </article>
@@ -655,7 +589,6 @@
                 <section class="year-content" data-year="3" role="tabpanel">
                     <header class="year-header">
                         <h3>Professional Year <span class="year-badge">2026-2027</span></h3>
-                        <p>An industry internship, followed by an independent graduation research project.</p>
                     </header>
                     <div class="blocks-grid wide">
                         <article class="block-card semester">
@@ -664,7 +597,7 @@
                                 <span class="block-credits">30 ECTS</span>
                             </header>
                             <h4>Internship · Valeo eAutomotive Hungary Kft.</h4>
-                            <p class="block-description">Data &amp; AI Engineer intern working with production data. Project details are under NDA. See <a href="#industry">Industry Experience</a>.</p>
+                            <p class="block-description">Data &amp; AI Engineer intern. Details are under NDA. See <a href="#industry">Industry Experience</a>.</p>
                         </article>
                         <article class="block-card semester">
                             <header class="block-header">
@@ -672,7 +605,7 @@
                                 <span class="block-credits">30 ECTS</span>
                             </header>
                             <h4>Graduation Research</h4>
-                            <p class="block-description" data-cv="research">Context and gender in Hungarian–English machine translation. The Hungarian pronoun <i lang="hu">ő</i> carries no gender, so a system that translates sentence by sentence must guess <em>he</em> or <em>she</em>. I am building a validated contrastive test suite to measure how well MT models and LLMs use the preceding context, and whether standard metrics such as COMET register the difference.</p>
+                            <p class="block-description" data-cv="research">Context and gender in Hungarian–English machine translation: a contrastive test suite that measures whether MT models and LLMs use context to translate the genderless <i lang="hu">ő</i> as <em>he</em> or <em>she</em>.</p>
                         </article>
                     </div>
                 </section>
@@ -685,7 +618,7 @@
         <div class="container">
             <section class="content-section connect-section">
                 <h2 class="section-title">Let's Connect</h2>
-                <p class="connect-intro" data-cv="availability">I am looking for roles where I do the building: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work. EU citizen.</p>
+                <p class="connect-intro" data-cv="availability">I am looking for hands-on roles: designing and training neural networks, or full-stack AI and data engineering. I am also open to freelance work.</p>
                 
                 <div class="connect-grid">
                     <a href="https://linkedin.com/in/vince-nemeth/" target="_blank" rel="noopener noreferrer" class="contact-card">
