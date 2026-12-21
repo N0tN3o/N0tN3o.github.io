@@ -1,11 +1,8 @@
 // ==============================================
 // INDEX PAGE: year tabs and the current-section marker in the navigation.
-// Needs shared.js (initMobileMenu, initFooterYear).
 // ==============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-    initMobileMenu();
-    initFooterYear();
     initYearTabs();
     initSectionMarker();
 });

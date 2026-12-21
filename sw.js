@@ -3,7 +3,7 @@
 // Network-first strategy
 // ==============================================
 
-const CACHE_VERSION = '4.0';
+const CACHE_VERSION = '5.0';
 const CACHE_NAME = `site-v${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
@@ -15,13 +15,11 @@ const PRECACHE_ASSETS = [
     './src/js/theme.js',
     './src/js/script.js',
     './src/js/contact.js',
-    './src/js/thankyou.js',
     './images/favicon.svg',
     './offline.html'
 ];
 
 self.addEventListener('install', (event) => {
-    console.log('[SW] Installing v' + CACHE_VERSION);
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then(cache => {
@@ -38,15 +36,11 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-    console.log('[SW] Activating v' + CACHE_VERSION);
     event.waitUntil(
         caches.keys()
             .then(keys => Promise.all(
                 keys.filter(key => key !== CACHE_NAME)
-                    .map(key => {
-                        console.log('[SW] Removing old cache:', key);
-                        return caches.delete(key);
-                    })
+                    .map(key => caches.delete(key))
             ))
             .then(() => self.clients.claim())
     );
