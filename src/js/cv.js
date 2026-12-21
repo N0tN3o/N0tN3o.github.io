@@ -149,6 +149,8 @@
         return { kind: parts.join(' · '), date };
     }
 
+    // Splits after ". " followed by a capital letter. Abbreviations such as
+    // "e.g. Python" would also split, so job descriptions avoid them.
     function sentences(text) {
         return text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
     }

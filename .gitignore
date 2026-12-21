@@ -4,3 +4,4 @@ src/css/styles-flat.css
 
 # Private CV build: contact details and the private PDF (scripts/build_cv.py)
 private/
+*.tmp.pdf

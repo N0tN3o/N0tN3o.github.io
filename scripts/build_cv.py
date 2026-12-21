@@ -103,9 +103,12 @@ def run_browser(browser: str, profile: str, *args: str) -> subprocess.CompletedP
         f"--virtual-time-budget={VIRTUAL_TIME_BUDGET_MS}",
         *args,
     ]
-    return subprocess.run(
-        command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180
-    )
+    try:
+        return subprocess.run(
+            command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180
+        )
+    except subprocess.TimeoutExpired:
+        sys.exit("The browser did not finish in 180 seconds. Close other Chrome or Edge windows and try again.")
 
 
 def load_private_contact() -> dict[str, str] | None:
@@ -125,12 +128,21 @@ def check_dom(dom: str, label: str) -> None:
 
 
 def check_public_dom(dom: str, contact: dict[str, str] | None) -> None:
-    """Stop if the public CV contains private contact details."""
+    """Stop if the public CV contains the private email address or phone number.
+
+    The check ignores the location: a city or a country can also occur in the
+    site content (for example "Hungary" in a company name), and it is not a
+    way to contact the owner.
+    """
     if re.search(r'href="(mailto|tel):', dom):
         sys.exit("Public CV: it contains an email or phone link. Stop.")
-    for value in (contact or {}).values():
-        if value and (value in dom or html.escape(value) in dom):
-            sys.exit("Public CV: it contains a value from private/cv-contact.json. Stop.")
+    contact = contact or {}
+    email = contact.get("email", "").lower()
+    if email and email in dom.lower():
+        sys.exit("Public CV: it contains the email address from private/cv-contact.json. Stop.")
+    digits = re.sub(r"\D", "", contact.get("phone", ""))
+    if len(digits) >= 6 and re.search(r"[\s\-./()]*".join(digits), dom):
+        sys.exit("Public CV: it contains the phone number from private/cv-contact.json. Stop.")
 
 
 def count_pages(pdf: Path) -> int:
@@ -138,23 +150,37 @@ def count_pages(pdf: Path) -> int:
 
 
 def build(browser: str, profile: str, url: str, out: Path, label: str,
-          contact: dict[str, str] | None = None, public: bool = False) -> int:
-    dom = run_browser(browser, profile, "--dump-dom", url).stdout
-    check_dom(dom, label)
-    if public:
-        check_public_dom(dom, contact)
+          contact: dict[str, str] | None = None, public: bool = False) -> None:
+    """Render the CV once, check it, and replace `out` only if all checks pass.
 
+    One browser run dumps the DOM and prints the PDF from the same render, so
+    the checks always apply to the page that the PDF shows.
+    """
     out.parent.mkdir(parents=True, exist_ok=True)
     temporary = out.with_name(out.stem + ".tmp.pdf")
     temporary.unlink(missing_ok=True)
-    run_browser(browser, profile, "--no-pdf-header-footer", f"--print-to-pdf={temporary}", url)
-    if not temporary.exists() or temporary.stat().st_size == 0:
-        sys.exit(f"{label}: the browser did not write a PDF.")
-    temporary.replace(out)
 
-    pages = count_pages(out)
+    result = run_browser(browser, profile, "--no-pdf-header-footer", "--dump-dom",
+                         f"--print-to-pdf={temporary}", url)
+    try:
+        check_dom(result.stdout, label)
+        if public:
+            check_public_dom(result.stdout, contact)
+        if not temporary.exists() or temporary.stat().st_size == 0:
+            sys.exit(f"{label}: the browser did not write a PDF.")
+        pages = count_pages(temporary)
+        if pages == 0:
+            sys.exit(f"{label}: cannot count the pages of the PDF.")
+    except SystemExit:
+        temporary.unlink(missing_ok=True)
+        raise
+
+    if pages > MAX_PAGES:
+        sys.exit(f"{label}: the CV has {pages} pages; the limit is {MAX_PAGES}. "
+                 f"{out.relative_to(ROOT)} did not change. Look at {temporary.relative_to(ROOT)}, "
+                 "then shorten the site content or the CV layout.")
+    temporary.replace(out)
     print(f"{label}: {out.relative_to(ROOT)} ({pages} pages)")
-    return pages
 
 
 def main() -> int:
@@ -179,23 +205,14 @@ def main() -> int:
         browser = find_browser()
         contact = load_private_contact()
         with tempfile.TemporaryDirectory(prefix="cv-browser-", ignore_cleanup_errors=True) as profile:
-            page_counts = [
-                build(browser, profile, base + "cv.html", PUBLIC_PDF, "Public CV",
-                      contact=contact, public=True)
-            ]
+            build(browser, profile, base + "cv.html", PUBLIC_PDF, "Public CV",
+                  contact=contact, public=True)
             if contact and not args.public_only:
-                page_counts.append(
-                    build(browser, profile, base + "cv.html?private=1", PRIVATE_PDF, "Private CV")
-                )
+                build(browser, profile, base + "cv.html?private=1", PRIVATE_PDF, "Private CV")
             elif not args.public_only:
                 print("Private CV: skipped (no private/cv-contact.json).")
     finally:
         server.shutdown()
-
-    if max(page_counts) > MAX_PAGES:
-        print(f"The CV has more than {MAX_PAGES} pages. Shorten the site content or the CV layout.",
-              file=sys.stderr)
-        return 1
     return 0
 
 
