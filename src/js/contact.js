@@ -2,8 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==============================================
     // SHARED INITIALISERS
     // ==============================================
-    initMobileNav();
-    initBackToTop();
+    initMobileMenu();
     initFooterYear();
 
     // ==============================================
@@ -25,12 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ==============================================
     // HCAPTCHA THEME SYNC
-    // Matches captcha to current light/dark theme
+    // The captcha has a light and a dark look: match the page theme at load.
     // ==============================================
     const captchaEl = document.querySelector('.h-captcha');
     if (captchaEl) {
-        const theme = document.documentElement.getAttribute('data-theme') || 'slate-dark';
-        const lightThemes = ['light-clean', 'light-warm', 'light-sage', 'high-contrast-light'];
-        captchaEl.setAttribute('data-theme', lightThemes.includes(theme) ? 'light' : 'dark');
+        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        captchaEl.setAttribute('data-theme', theme.endsWith('light') ? 'light' : 'dark');
     }
 });

@@ -5,7 +5,7 @@
  * index.html, reads its content, and renders a print-ready CV into #cv.
  *
  * Hooks: top-level content in index.html carries a data-cv="..." attribute.
- * Fields inside a card or a timeline item use the selectors in FIELDS. If a
+ * Fields inside a card or a job entry use the selectors in FIELDS. If a
  * restyle renames one of these classes, update FIELDS. The build stops with
  * an error when a required field is empty, so a broken hook cannot ship.
  *
@@ -26,32 +26,38 @@
     // The card description and result still say what the project is and did.
     const SKIPPED_FACTS = ['How it works', 'Next'];
 
+    // On the site, a card shows its result and folds the role away. The CV
+    // lists the facts in this order; other labels follow in page order.
+    const FACT_ORDER = ['My role', 'Result', 'Status'];
+
     const FIELDS = {
         canonical: 'link[rel="canonical"]',
         contactPage: 'a[href$="contact.html"]',
         job: {
-            date: 'time',
+            item: '.job',
+            date: '.job-when',
             title: 'h3',
-            org: '.timeline-org',
-            description: '.timeline-description'
+            org: '.job-org',
+            description: '.job-desc'
         },
         project: {
             title: 'h3',
-            client: '.challenge-client',
-            meta: '.challenge-meta',
-            description: '.challenge-description',
-            stage: '.challenge-stage',
+            client: '.card-client',
+            kind: '.card-kind',
+            date: '.card-date',
+            description: '.card-desc',
+            stage: '.stage',
             stageTitle: 'h4',
-            facts: 'dl.challenge-facts',
-            tech: '.challenge-tech li',
-            link: 'a.challenge-link'
+            facts: 'dl.card-facts',
+            tech: '.tags li',
+            link: 'a.card-link'
         },
-        groupSubtitle: '.section-subtitle',
-        skillCategory: '.skill-category',
-        skillName: 'h3',
+        groupSubtitle: '.section-sub',
+        skillCategory: '.skill',
+        skillName: 'dt',
         skillItem: 'li',
-        firstYearBadge: '#academic .year-badge',
-        modules: '#academic [data-year="1"] .block-card h4, #academic [data-year="2"] .block-card h4'
+        block: '.block',
+        modules: '#year-1 .block h4, #year-2 .block h4'
     };
 
     // Content that is only for the site: screen-reader hints and icons.
@@ -142,12 +148,6 @@
         return fragment;
     }
 
-    // "Two study-block projects · 2025–26" -> kind and date.
-    function splitMeta(meta) {
-        const parts = meta.split('·').map((p) => p.trim()).filter(Boolean);
-        const date = parts.length && /\d{4}/.test(parts[parts.length - 1]) ? parts.pop() : '';
-        return { kind: parts.join(' · '), date };
-    }
 
     // Splits after ". " followed by a capital letter. Abbreviations such as
     // "e.g. Python" would also split, so job descriptions avoid them.
@@ -155,18 +155,25 @@
         return text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
     }
 
-    function readFacts(dl, base) {
-        if (!dl) return [];
+    // Facts from one or more <dl> lists, in FACT_ORDER. A <dt> can sit in a
+    // <div> wrapper, so read the dt and dd elements in document order.
+    function readFacts(lists, base) {
         const facts = [];
-        let label = '';
-        Array.from(dl.children).forEach((child) => {
-            const tag = child.tagName.toLowerCase();
-            if (tag === 'dt') label = textOf(child);
-            if (tag === 'dd' && !SKIPPED_FACTS.includes(label)) {
-                facts.push({ label, content: richText(child, base) });
-            }
+        lists.forEach((dl) => {
+            let label = '';
+            dl.querySelectorAll('dt, dd').forEach((child) => {
+                if (child.tagName.toLowerCase() === 'dt') label = textOf(child);
+                else if (!SKIPPED_FACTS.includes(label)) facts.push({ label, content: richText(child, base) });
+            });
         });
-        return facts;
+        const rank = (fact) => {
+            const i = FACT_ORDER.indexOf(fact.label);
+            return i < 0 ? FACT_ORDER.length : i;
+        };
+        return facts
+            .map((fact, i) => ({ fact, i }))
+            .sort((a, b) => rank(a.fact) - rank(b.fact) || a.i - b.i)
+            .map(({ fact }) => fact);
     }
 
     function readProject(card, base) {
@@ -174,21 +181,21 @@
         const title = required(textOf(card.querySelector(F.title)), 'project title (h3) in a project card');
         const description = card.querySelector(F.description);
         required(textOf(description), `description for "${title}"`);
-        const meta = splitMeta(textOf(card.querySelector(F.meta)));
         const link = card.querySelector(F.link);
+        const outsideStages = Array.from(card.querySelectorAll(F.facts)).filter((dl) => !dl.closest(F.stage));
 
         return {
             title,
             client: textOf(card.querySelector(F.client)),
-            kind: meta.kind,
-            date: meta.date,
+            kind: textOf(card.querySelector(F.kind)),
+            date: textOf(card.querySelector(F.date)),
             description: richText(description, base),
             stages: Array.from(card.querySelectorAll(F.stage)).map((stage) => ({
                 title: textOf(stage.querySelector(F.stageTitle)),
                 intro: Array.from(stage.querySelectorAll(':scope > p')).map((p) => richText(p, base)),
-                facts: readFacts(stage.querySelector(F.facts), base)
+                facts: readFacts(Array.from(stage.querySelectorAll(F.facts)), base)
             })),
-            facts: readFacts(card.querySelector(`:scope > ${F.facts}`), base),
+            facts: readFacts(outsideStages, base),
             tech: Array.from(card.querySelectorAll(F.tech)).map(textOf),
             link: link ? absoluteUrl(link.getAttribute('href'), base) : null
         };
@@ -224,7 +231,7 @@
             .map((a) => absoluteUrl(a.getAttribute('href'), site))
             .filter(Boolean);
 
-        const jobs = Array.from(required(hook('experience'), 'data-cv="experience"').querySelectorAll('article'))
+        const jobs = Array.from(required(hook('experience'), 'data-cv="experience"').querySelectorAll(FIELDS.job.item))
             .map((item, i) => {
                 const F = FIELDS.job;
                 const field = (selector, what) => required(textOf(item.querySelector(selector)), `${what} for job ${i + 1}`);
@@ -243,8 +250,7 @@
             }));
 
         const research = required(hook('research'), 'data-cv="research"');
-        const researchCard = research.closest('article');
-        const startYear = (textOf(doc.querySelector(FIELDS.firstYearBadge)).match(/\d{4}/) || [])[0];
+        const researchCard = research.closest(FIELDS.block);
 
         const updated = new Date(lastModified || Date.now());
 
@@ -266,7 +272,7 @@
                 degree: hookText('degree'),
                 school: hookText('school'),
                 graduation: hookText('graduation'),
-                start: required(startYear, 'start year (first .year-badge in #academic)'),
+                start: hookText('start'),
                 researchLabel: textOf(researchCard && researchCard.querySelector('h4')) || 'Graduation research',
                 research: richText(research, site),
                 modules: Array.from(doc.querySelectorAll(FIELDS.modules)).map(textOf).filter(Boolean)

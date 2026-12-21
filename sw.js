@@ -3,18 +3,16 @@
 // Network-first strategy
 // ==============================================
 
-const CACHE_VERSION = '2.6';
+const CACHE_VERSION = '3.0';
 const CACHE_NAME = `site-v${CACHE_VERSION}`;
 
 const PRECACHE_ASSETS = [
     './',
     './index.html',
     './contact.html',
-    './src/css/styles-base.css',
-    './src/css/styles-desktop.css',
-    './src/css/styles-mobile.css',
+    './src/css/site.css',
     './src/js/shared.js',
-    './src/js/theme-picker.js',
+    './src/js/theme.js',
     './src/js/script.js',
     './src/js/contact.js',
     './src/js/thankyou.js',
