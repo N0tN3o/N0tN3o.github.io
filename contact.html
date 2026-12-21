@@ -2,6 +2,9 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
+    <!-- Third parties: Web3Forms delivers the form, hCaptcha checks for spam.
+         hCaptcha asks for these hosts: https://docs.hcaptcha.com/#content-security-policy-settings -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://web3forms.com https://hcaptcha.com https://*.hcaptcha.com; style-src 'self' https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://hcaptcha.com https://*.hcaptcha.com; form-action 'self' https://api.web3forms.com https://web3forms.com; object-src 'none'; base-uri 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Contact Vince Németh — ML / AI Engineer and BSc Applied Data Science & AI student. Send an inquiry or connect via LinkedIn and GitHub.">
     <meta name="theme-color" content="#0e1014">

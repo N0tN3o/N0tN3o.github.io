@@ -372,9 +372,13 @@
     }
 
     function setPrintFooter(text) {
-        const style = document.createElement('style');
-        style.textContent = `@page { @bottom-left { content: ${JSON.stringify(text)}; } }`;
-        document.head.append(style);
+        // insertRule(), not a <style> element: the page's CSP blocks inline styles.
+        try {
+            const sheet = document.styleSheets[0];
+            sheet.insertRule(`@page { @bottom-left { content: ${JSON.stringify(text)}; } }`, sheet.cssRules.length);
+        } catch (err) {
+            console.warn('No page footer in print:', err); // The CV itself does not need it.
+        }
     }
 
     function render(d, contact) {

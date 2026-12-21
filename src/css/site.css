@@ -977,12 +977,14 @@ main > section + section {
     font-size: 13.5px;
 }
 
+/* Spam trap: off-screen, because bots skip fields with display: none. */
 .honeypot {
-    display: none;
+    position: absolute;
+    left: -9999px;
 }
 
 /* ==============================================
-   STANDALONE PAGE (thank you)
+   STANDALONE PAGES (thank you, 404, offline)
    ============================================== */
 
 .center-page {
