@@ -363,7 +363,7 @@
             el('p', null, project.description),
             ...stages,
             facts,
-            project.tech.length ? el('p', 'cv-stack', project.tech.join(' · ')) : null
+            project.tech.length ? el('ul', 'cv-stack', ...project.tech.map((tech) => el('li', null, tech))) : null
         );
     }
 

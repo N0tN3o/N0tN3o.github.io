@@ -48,6 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_PDF = ROOT / "docs" / "VinceNemeth_CV.pdf"
 PRIVATE_DIR = ROOT / "private"
 PRIVATE_CONTACT = PRIVATE_DIR / "cv-contact.json"
+EXAMPLE_CONTACT = ROOT / "scripts" / "cv-contact.example.json"
 PRIVATE_PDF = PRIVATE_DIR / "VinceNemeth_CV_private.pdf"
 MAX_PAGES = 2
 
@@ -119,6 +120,15 @@ def load_private_contact() -> dict[str, str] | None:
         return None
     data = json.loads(PRIVATE_CONTACT.read_text(encoding="utf-8"))
     return {key: str(data.get(key, "")).strip() for key in ("email", "phone", "location")}
+
+
+def require_own_contact(contact: dict[str, str]) -> None:
+    """Stop before the private CV gets a placeholder from the example file."""
+    example = json.loads(EXAMPLE_CONTACT.read_text(encoding="utf-8"))
+    unchanged = [key for key, value in contact.items() if value and value.casefold() == str(example.get(key, "")).casefold()]
+    if unchanged:
+        sys.exit(f"Private CV: {PRIVATE_CONTACT.relative_to(ROOT)} still has the example "
+                 f"{', '.join(unchanged)}. Replace it with your own, or leave it empty to omit it.")
 
 
 def check_dom(dom: str, label: str) -> None:
@@ -247,6 +257,7 @@ def main() -> int:
             build(browser, profile, base + "cv.html", PUBLIC_PDF, "Public CV",
                   contact=contact, public=True)
             if contact and not args.public_only:
+                require_own_contact(contact)
                 build(browser, profile, base + "cv.html?private=1", PRIVATE_PDF, "Private CV")
             elif not args.public_only:
                 print("Private CV: skipped (no private/cv-contact.json).")

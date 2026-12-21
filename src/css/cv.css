@@ -1,6 +1,7 @@
 /* ==============================================
    CV: print-ready A4 layout for cv.html.
    On screen, the CV shows as a sheet. In print, it fills the page box.
+   The colours and type match the light theme of the site (src/css/site.css).
    ============================================== */
 
 @page {
@@ -9,22 +10,26 @@
 
     /* cv.js sets the content of @bottom-left (the "Built from" line). */
     @bottom-left {
-        font: 8pt/1 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-        color: #6b7280;
+        font: 8pt/1 "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        color: #5f6672;
     }
 
     @bottom-right {
         content: counter(page) " / " counter(pages);
-        font: 8pt/1 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-        color: #6b7280;
+        font: 8pt/1 "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+        color: #5f6672;
     }
 }
 
 :root {
-    --ink: #111827;
-    --muted: #4b5563;
-    --rule: #d1d5db;
-    --accent: #1d4ed8;
+    --ink: #14171c;
+    --muted: #4f5662;
+    --faint: #5f6672;
+    --rule: #e1e4ea;
+    --chip: #eef0f4;
+    --accent: #1f5fcc;
+    --font: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
 }
 
 html {
@@ -36,7 +41,7 @@ body {
     margin: 0;
     background: #e5e7eb;
     color: var(--ink);
-    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font);
     font-size: 10pt;
     line-height: 1.42;
 }
@@ -56,41 +61,59 @@ a {
     text-decoration: none;
 }
 
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+}
+
 p,
 ul,
 dl {
     margin: 0;
 }
 
-/* Header: name and contact details on one row, the title below */
+/* Header: name and contact details on one row, the title below.
+   The short accent bar above the name is the same as on the link preview. */
 .cv-header {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 12pt;
-    align-items: center;
+    align-items: end;
+}
+
+.cv-header::before {
+    content: "";
+    grid-column: 1 / -1;
+    width: 22pt;
+    height: 2.5pt;
+    margin-bottom: 6pt;
+    border-radius: 2pt;
+    background: var(--accent);
 }
 
 .cv-name {
     grid-column: 1;
-    grid-row: 1;
+    grid-row: 2;
     margin: 0;
-    font-size: 22pt;
-    line-height: 1.1;
-    letter-spacing: -0.01em;
+    font-size: 23pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
 }
 
 .cv-contact-block {
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
 }
 
 .cv-title {
     grid-column: 1 / -1;
-    grid-row: 2;
-    margin: 2pt 0 0;
-    color: var(--accent);
+    grid-row: 3;
+    margin: 4pt 0 0;
     font-size: 11pt;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .cv-contact {
@@ -106,17 +129,19 @@ dl {
 .cv-contact li + li::before {
     content: "·";
     margin: 0 6pt;
-    color: #9ca3af;
+    color: var(--faint);
 }
 
-/* Sections */
+/* Sections: small uppercase labels, as on the site */
 .cv-section h2 {
-    margin: 12pt 0 5pt;
-    padding-bottom: 2pt;
+    margin: 11pt 0 5pt;
+    padding-bottom: 2.5pt;
     border-bottom: 0.75pt solid var(--rule);
-    color: var(--accent);
-    font-size: 10.5pt;
-    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 8.5pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     break-after: avoid;
 }
@@ -126,11 +151,11 @@ dl {
 }
 
 .cv-group-title {
-    margin: 10pt 0 4pt;
-    color: var(--muted);
-    font-size: 10pt;
-    font-weight: 600;
-    font-style: italic;
+    margin: 8pt 0 3pt;
+    color: var(--faint);
+    font-family: var(--font);
+    font-size: 9pt;
+    font-weight: 400;
     break-after: avoid;
 }
 
@@ -140,7 +165,7 @@ dl {
 
 /* Entries: jobs, education, projects */
 .cv-entry {
-    margin-bottom: 8pt;
+    margin-bottom: 7.5pt;
     break-inside: avoid;
 }
 
@@ -175,21 +200,27 @@ dl {
 .cv-entry-title {
     margin: 0;
     font-size: 10.5pt;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.005em;
 }
 
 .cv-entry-date {
     flex-shrink: 0;
-    color: var(--muted);
-    font-size: 9.5pt;
+    color: var(--faint);
+    font-size: 9pt;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 
+/* The employer or school in the accent colour, the project client in grey, as on the site */
 .cv-entry-sub {
     margin-bottom: 2pt;
-    color: var(--muted);
+    color: var(--accent);
     font-size: 9.5pt;
+}
+
+.cv-project .cv-entry-sub {
+    color: var(--muted);
 }
 
 .cv-points {
@@ -199,6 +230,10 @@ dl {
 
 .cv-points li {
     margin-bottom: 1pt;
+}
+
+.cv-points li::marker {
+    color: var(--faint);
 }
 
 .cv-label {
@@ -214,11 +249,25 @@ dl {
     font-weight: 600;
 }
 
+/* Tech stack: the chips of the site, smaller */
 .cv-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5pt;
+    margin-top: 3pt;
+    padding: 0;
+    list-style: none;
     break-before: avoid;
-    margin-top: 2pt;
     color: var(--muted);
-    font-size: 9pt;
+    font-size: 7.5pt;
+    line-height: 1.5;
+}
+
+.cv-stack li {
+    padding: 0 5pt;
+    border: 0.6pt solid var(--rule);
+    border-radius: 99pt;
+    background: var(--chip);
 }
 
 /* Label/value rows: skills, languages */
@@ -240,7 +289,7 @@ dl {
 
 .cv-footer {
     margin-top: 12pt;
-    color: var(--muted);
+    color: var(--faint);
     font-size: 8pt;
 }
 
@@ -258,6 +307,10 @@ dl {
 
 @media screen and (max-width: 230mm) {
     .cv-header {
+        display: block;
+    }
+
+    .cv-header::before {
         display: block;
     }
 
