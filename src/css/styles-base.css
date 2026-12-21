@@ -1176,6 +1176,14 @@ nav {
     margin-bottom: 0;
 }
 
+/* Links inside running text need more than colour to stand out (WCAG 1.4.1) */
+.challenge-facts a,
+.project-description a,
+.block-description a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .challenge-tech {
     display: flex;
     flex-wrap: wrap;
